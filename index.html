@@ -1,0 +1,3334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academia Legado 2050</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --green-deep: #0a2e1a;
+    --green-mid: #1a5c35;
+    --green-bright: #2d8a55;
+    --green-light: #4db87a;
+    --accent: #c8e84a;
+    --accent-warm: #e8c84a;
+    --white: #f4f7f2;
+    --off-white: #e8ede4;
+    --gray-light: #b8c4b4;
+    --gray-mid: #6b7d66;
+    --dark: #071a0e;
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-serif: 'Playfair Display', serif;
+    --font-body: 'DM Sans', sans-serif;
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    background: var(--dark);
+    color: var(--white);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.3s var(--ease-spring), height 0.3s var(--ease-spring), background 0.3s;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid rgba(200, 232, 74, 0.5);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s var(--ease-smooth), width 0.4s var(--ease-spring), height 0.4s var(--ease-spring);
+  }
+  body:has(a:hover) .cursor, body:has(button:hover) .cursor { width: 20px; height: 20px; }
+  body:has(a:hover) .cursor-ring, body:has(button:hover) .cursor-ring { width: 54px; height: 54px; border-color: var(--accent); }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: var(--green-bright); }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 1.5rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background 0.5s, backdrop-filter 0.5s, padding 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(7, 26, 14, 0.9);
+    backdrop-filter: blur(20px);
+    padding: 1rem 4rem;
+    border-bottom: 1px solid rgba(45, 138, 85, 0.2);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray-light);
+    text-decoration: none;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--accent);
+    transition: width 0.3s var(--ease-smooth);
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    background: var(--accent);
+    color: var(--dark);
+    border: none;
+    padding: 0.65rem 1.5rem;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: none;
+    transition: transform 0.3s var(--ease-spring), background 0.3s;
+  }
+  .nav-cta:hover { transform: scale(1.05); background: #d4f55a; }
+
+  /* HAMBURGER MOBILE */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: none;
+    background: none;
+    border: none;
+    padding: 4px;
+  }
+  .hamburger span {
+    width: 24px; height: 2px;
+    background: var(--white);
+    transition: all 0.3s;
+    display: block;
+  }
+  .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+  /* MOBILE MENU DEFAULT */
+  .mobile-menu {
+    display: none;
+  }
+
+  /* HERO */
+  #hero {
+    height: 100vh;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(26,92,53,0.4) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 70% at 20% 80%, rgba(45,138,85,0.15) 0%, transparent 60%),
+                var(--dark);
+  }
+  .hero-field {
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(45,138,85,0.06) 60px),
+      repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(45,138,85,0.04) 60px);
+    opacity: 0.8;
+  }
+  .hero-circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(77,184,122,0.15);
+    animation: pulseRing 4s ease-in-out infinite;
+  }
+  .hero-circle:nth-child(1) { width: 400px; height: 400px; right: 8%; top: 15%; animation-delay: 0s; }
+  .hero-circle:nth-child(2) { width: 240px; height: 240px; right: 13%; top: 28%; animation-delay: 0.8s; border-color: rgba(200,232,74,0.12); }
+  .hero-circle:nth-child(3) { width: 600px; height: 600px; right: 2%; top: 5%; animation-delay: 1.6s; border-color: rgba(45,138,85,0.08); }
+  @keyframes pulseRing {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 0.9; transform: scale(1.02); }
+  }
+  .hero-dot {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: floatDot 6s ease-in-out infinite;
+  }
+  .hero-dot:nth-child(1) { width: 6px; height: 6px; top: 20%; left: 15%; animation-delay: 0s; opacity: 0.6; }
+  .hero-dot:nth-child(2) { width: 4px; height: 4px; top: 70%; left: 25%; animation-delay: 2s; opacity: 0.4; }
+  .hero-dot:nth-child(3) { width: 8px; height: 8px; top: 40%; left: 80%; animation-delay: 4s; opacity: 0.3; }
+  @keyframes floatDot {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 750px;
+    padding: 0 2rem;
+    text-align: left;
+  }
+  .hero-eyebrow {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.2rem;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.8s var(--ease-smooth) 0.3s forwards;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 40px; height: 1px;
+    background: var(--accent);
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(4.5rem, 10vw, 9rem);
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    transform: translateY(40px);
+    animation: fadeUp 1s var(--ease-smooth) 0.5s forwards;
+  }
+  .hero-title em {
+    color: var(--accent);
+    font-style: normal;
+    display: block;
+  }
+  .hero-subtitle {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: var(--gray-light);
+    max-width: 500px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1s var(--ease-smooth) 0.8s forwards;
+  }
+  .hero-actions {
+    display: flex; gap: 1.2rem; align-items: center;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.8s var(--ease-smooth) 1.1s forwards;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--dark);
+    border: none;
+    padding: 1.05rem 2.6rem;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: none;
+    transition: transform 0.3s var(--ease-spring), background 0.3s, box-shadow 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: rgba(255,255,255,0.2);
+    transform: translateX(-100%) skewX(-15deg);
+    transition: transform 0.4s;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(200,232,74,0.3); }
+  .btn-primary:hover::before { transform: translateX(120%) skewX(-15deg); }
+  .btn-ghost {
+    background: none;
+    color: var(--white);
+    border: 1.5px solid rgba(255,255,255,0.25);
+    padding: 0.95rem 2.4rem;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: none;
+    transition: border-color 0.3s, color 0.3s, transform 0.3s, background 0.3s;
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); background: rgba(200,232,74,0.05); transform: translateY(-3px); }
+  .hero-scroll {
+    position: absolute; bottom: 3rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s var(--ease-smooth) 1.5s forwards;
+    cursor: none;
+  }
+  .hero-scroll span {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+  }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--green-bright), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTION STYLES */
+  section { position: relative; }
+  .section-inner { max-width: 1200px; margin: 0 auto; padding: 0 4rem; }
+  .section-tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .section-tag::before { content: ''; width: 28px; height: 1px; background: var(--accent); }
+
+  /* REVEAL ANIMATION */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s var(--ease-smooth), transform 0.8s var(--ease-smooth);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity 0.8s var(--ease-smooth), transform 0.8s var(--ease-smooth);
+  }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 0.8s var(--ease-smooth), transform 0.8s var(--ease-smooth);
+  }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+  /* FILOSOFIA */
+  #filosofia {
+    padding: 120px 0;
+    background: linear-gradient(to bottom, var(--dark), #0d2416, var(--dark));
+  }
+  .filosofia-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  /* .filosofia-left {} */
+  .filosofia-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 5vw, 5rem);
+    line-height: 1;
+    color: var(--white);
+    margin-bottom: 2rem;
+  }
+  .filosofia-title em {
+    color: var(--green-light);
+    font-style: italic;
+    font-family: var(--font-serif);
+  }
+  .filosofia-text {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--gray-light);
+    font-weight: 300;
+  }
+  .filosofia-text strong { color: var(--white); font-weight: 500; }
+  .filosofia-values {
+    display: flex; flex-direction: column; gap: 1.2rem;
+    margin-top: 2.5rem;
+  }
+  .value-item {
+    display: flex; align-items: flex-start; gap: 1.2rem;
+    padding: 1.2rem 1.5rem;
+    background: rgba(45,138,85,0.06);
+    border-left: 2px solid transparent;
+    transition: border-color 0.3s, background 0.3s, transform 0.3s;
+    cursor: default;
+  }
+  .value-item:hover {
+    border-left-color: var(--accent);
+    background: rgba(45,138,85,0.12);
+    transform: translateX(6px);
+  }
+  .value-num {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    color: var(--green-bright);
+    line-height: 1;
+    min-width: 2rem;
+  }
+  .value-content h4 {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+  .value-content p { font-size: 0.88rem; color: var(--gray-light); font-weight: 300; line-height: 1.5; }
+  .filosofia-visual {
+    position: relative;
+  }
+  .field-diagram {
+    width: 100%;
+    aspect-ratio: 1;
+    background: rgba(26,92,53,0.15);
+    border: 1px solid rgba(45,138,85,0.2);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .field-diagram svg { width: 85%; height: 85%; opacity: 0.7; }
+  .field-diagram::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(45,138,85,0.15) 0%, transparent 70%);
+  }
+  .stat-bubble {
+    position: absolute;
+    background: rgba(10, 46, 26, 0.95);
+    border: 1px solid rgba(200,232,74,0.3);
+    padding: 1rem 1.4rem;
+    backdrop-filter: blur(10px);
+    min-width: 120px;
+  }
+  .stat-bubble.tl { top: -20px; left: -20px; }
+  .stat-bubble.br { bottom: -20px; right: -20px; }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.72rem; color: var(--gray-light); text-transform: uppercase; letter-spacing: 0.1em; }
+
+  /* ESPEJO DEL JUEGO */
+  #espejo {
+    padding: 120px 0;
+    background: var(--green-deep);
+    position: relative;
+    overflow: hidden;
+  }
+  #espejo::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(45,138,85,0.2) 0%, transparent 70%);
+  }
+  .espejo-header { text-align: center; margin-bottom: 4rem; }
+  .espejo-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    color: var(--white);
+    line-height: 1;
+  }
+  .espejo-title span { color: var(--accent); }
+  .espejo-subtitle {
+    font-size: 1rem;
+    color: var(--gray-light);
+    margin-top: 1rem;
+    font-weight: 300;
+  }
+  .espejo-container {
+    max-width: 860px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .scene-wrapper {
+    background: rgba(7,26,14,0.8);
+    border: 1px solid rgba(45,138,85,0.3);
+    padding: 3rem;
+    backdrop-filter: blur(10px);
+  }
+  .scene-stage {
+    width: 100%;
+    aspect-ratio: 16/7;
+    background: linear-gradient(135deg, #0d3320 0%, #1a5c35 50%, #0d3320 100%);
+    border: 1px solid rgba(45,138,85,0.2);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 2.5rem;
+    border-radius: 2px;
+  }
+  /* Field lines */
+  .scene-stage::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: 
+      repeating-linear-gradient(90deg, transparent 0%, transparent calc(25% - 1px), rgba(255,255,255,0.04) calc(25%), transparent calc(25% + 1px)),
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 25% 100%, 100% 33%;
+  }
+  .player-dot {
+    position: absolute;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.55rem;
+    font-weight: 700;
+    transition: all 0.6s var(--ease-spring);
+    cursor: none;
+  }
+  .player-dot.team-a { background: var(--accent); color: var(--dark); }
+  .player-dot.team-b { background: #4a8fff; color: white; }
+  .player-dot.team-a.you { box-shadow: 0 0 0 3px rgba(200,232,74,0.5), 0 0 20px rgba(200,232,74,0.3); }
+  .ball {
+    position: absolute;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff 0%, #ddd 50%, #aaa 100%);
+    box-shadow: 2px 2px 6px rgba(0,0,0,0.5);
+    transition: all 0.6s var(--ease-spring);
+    z-index: 10;
+  }
+  .scene-info {
+    position: absolute; top: 12px; left: 12px;
+    background: rgba(7,26,14,0.8);
+    padding: 0.5rem 0.8rem;
+    font-size: 0.72rem;
+    color: var(--gray-light);
+    letter-spacing: 0.05em;
+    backdrop-filter: blur(10px);
+  }
+  .scene-info strong { color: var(--accent); }
+  .scene-phase {
+    position: absolute; top: 12px; right: 12px;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--green-light);
+    background: rgba(7,26,14,0.7);
+    padding: 0.4rem 0.7rem;
+    backdrop-filter: blur(10px);
+  }
+  .decision-prompt {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--off-white);
+    text-align: center;
+    margin-bottom: 1.5rem;
+    min-height: 2em;
+    line-height: 1.5;
+    transition: opacity 0.4s;
+  }
+  .decisions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .decision-btn {
+    background: rgba(45,138,85,0.08);
+    border: 1px solid rgba(45,138,85,0.25);
+    color: var(--white);
+    padding: 1.1rem 1.5rem;
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: none;
+    text-align: left;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    line-height: 1.4;
+  }
+  .decision-btn::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--green-bright);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.3s;
+  }
+  .decision-btn:hover { border-color: var(--accent); background: rgba(200,232,74,0.06); transform: translateY(-2px); }
+  .decision-btn:hover::before { transform: scaleY(1); background: var(--accent); }
+  .decision-btn:disabled { opacity: 0.4; transform: none; cursor: none; }
+  .feedback-box {
+    background: rgba(45,138,85,0.1);
+    border: 1px solid rgba(45,138,85,0.3);
+    padding: 1.5rem 2rem;
+    min-height: 80px;
+    transition: all 0.4s;
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  .feedback-box.visible { opacity: 1; transform: translateY(0); }
+  .feedback-icon { font-size: 1.4rem; margin-bottom: 0.5rem; }
+  .feedback-text { font-size: 0.95rem; color: var(--off-white); line-height: 1.6; }
+  .feedback-text strong { color: var(--accent); }
+  .espejo-controls {
+    display: flex; justify-content: center; gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .btn-small {
+    background: none;
+    border: 1px solid rgba(200,232,74,0.3);
+    color: var(--accent);
+    padding: 0.65rem 1.6rem;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: none;
+    transition: all 0.3s;
+  }
+  .btn-small:hover { background: rgba(200,232,74,0.08); border-color: var(--accent); }
+
+  /* PROGRESS TRACKER */
+  .progress-track {
+    display: flex; justify-content: center; gap: 0.5rem;
+    margin-top: 1.2rem;
+  }
+  .prog-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(45,138,85,0.3);
+    transition: background 0.3s, transform 0.3s var(--ease-spring);
+  }
+  .prog-dot.active { background: var(--accent); transform: scale(1.3); }
+  .prog-dot.done { background: var(--green-bright); }
+
+  /* EDADES */
+  #edades {
+    padding: 120px 0;
+    background: var(--dark);
+  }
+  .edades-header { text-align: center; margin-bottom: 4rem; }
+  .edades-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    color: var(--white);
+    line-height: 1;
+  }
+  .edades-subtitle { color: var(--gray-light); margin-top: 1rem; font-weight: 300; }
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .age-card {
+    background: rgba(26,92,53,0.08);
+    border: 1px solid rgba(45,138,85,0.2);
+    padding: 2.5rem 2rem;
+    cursor: none;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.4s, transform 0.4s var(--ease-spring), box-shadow 0.4s;
+  }
+  .age-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--green-mid), var(--accent));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s var(--ease-smooth);
+  }
+  .age-card::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at bottom right, rgba(200,232,74,0.06) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .age-card:hover { border-color: rgba(200,232,74,0.4); transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+  .age-card:hover::before { transform: scaleX(1); }
+  .age-card:hover::after { opacity: 1; }
+  .age-card:hover .card-expand { max-height: 200px; opacity: 1; margin-top: 1.5rem; }
+  .age-card:hover .card-icon { transform: scale(1.15) rotate(5deg); }
+  .card-icon {
+    font-size: 2.8rem;
+    margin-bottom: 1.5rem;
+    display: block;
+    transition: transform 0.4s var(--ease-spring);
+  }
+  .card-range {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .card-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+    margin-bottom: 1.2rem;
+  }
+  .card-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.8rem;
+  }
+  .card-desc { font-size: 0.88rem; color: var(--gray-light); line-height: 1.6; font-weight: 300; }
+  .card-expand {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.5s var(--ease-smooth), opacity 0.4s, margin-top 0.3s;
+  }
+  .card-expand ul { list-style: none; }
+  .card-expand li {
+    font-size: 0.82rem;
+    color: var(--off-white);
+    padding: 0.35rem 0;
+    display: flex; align-items: flex-start; gap: 0.6rem;
+    border-bottom: 1px solid rgba(45,138,85,0.1);
+    line-height: 1.4;
+  }
+  .card-expand li::before { content: '→'; color: var(--accent); flex-shrink: 0; }
+  .card-spots {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    margin-top: 1rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--green-light);
+  }
+  .spots-indicator {
+    display: flex; gap: 3px;
+  }
+  .spots-indicator span {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--green-light);
+  }
+  .spots-indicator span.empty { background: rgba(107,125,102,0.4); }
+
+  .edades-signup {
+    margin-top: 4rem;
+    border: 1px solid rgba(45,138,85,0.25);
+    background:
+      linear-gradient(145deg, rgba(26,92,53,0.22) 0%, rgba(10,46,26,0.94) 60%),
+      radial-gradient(ellipse at 20% 20%, rgba(200,232,74,0.12) 0%, transparent 45%);
+    position: relative;
+    overflow: hidden;
+  }
+  .edades-signup::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(90deg, transparent 0, transparent calc(20% - 1px), rgba(200,232,74,0.06) 20%),
+      repeating-linear-gradient(0deg, transparent 0, transparent calc(25% - 1px), rgba(77,184,122,0.06) 25%);
+    pointer-events: none;
+    opacity: 0.35;
+  }
+  .signup-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    align-items: stretch;
+  }
+  .signup-story {
+    padding: 2.3rem 2.2rem;
+    border-right: 1px solid rgba(45,138,85,0.2);
+  }
+  .signup-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .signup-kicker::before {
+    content: '';
+    width: 18px;
+    height: 1px;
+    background: var(--accent);
+  }
+  .signup-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.6vw, 3.1rem);
+    line-height: 0.95;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+  .signup-title span {
+    color: var(--accent);
+    display: block;
+  }
+  .signup-copy {
+    color: var(--gray-light);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 1.6rem;
+    max-width: 34ch;
+  }
+  .signup-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(90px, 1fr));
+    gap: 0.7rem;
+  }
+  .signup-metrics div {
+    background: rgba(7,26,14,0.52);
+    border: 1px solid rgba(45,138,85,0.2);
+    padding: 0.8rem 0.9rem;
+  }
+  .signup-metrics strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    line-height: 1;
+    color: var(--accent);
+  }
+  .signup-metrics span {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+  }
+  .signup-form-panel {
+    padding: 2.2rem;
+    backdrop-filter: blur(3px);
+  }
+  .signup-form-title {
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--off-white);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+  .signup-form-sub {
+    font-size: 0.88rem;
+    color: var(--gray-light);
+    margin-bottom: 1.4rem;
+  }
+  .signup-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .form-field.full {
+    grid-column: 1 / -1;
+  }
+  .form-field span {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray-light);
+  }
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    width: 100%;
+    border: 1px solid rgba(45,138,85,0.35);
+    background: rgba(7,26,14,0.7);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    padding: 0.75rem 0.8rem;
+    transition: border-color 0.25s, box-shadow 0.25s;
+    cursor: none;
+  }
+  .form-field textarea {
+    min-height: 88px;
+    resize: vertical;
+  }
+  .form-field input:focus,
+  .form-field select:focus,
+  .form-field textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(200,232,74,0.16);
+  }
+  .signup-submit {
+    grid-column: 1 / -1;
+    border: none;
+    background: linear-gradient(90deg, var(--accent) 0%, #d4f55a 100%);
+    color: var(--dark);
+    padding: 0.9rem 1.2rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    transition: transform 0.3s var(--ease-spring), box-shadow 0.3s;
+    cursor: none;
+  }
+  .signup-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(200,232,74,0.26);
+  }
+  .signup-status {
+    grid-column: 1 / -1;
+    margin-top: 0.4rem;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid rgba(77,184,122,0.35);
+    background: rgba(45,138,85,0.16);
+    color: var(--off-white);
+    font-size: 0.84rem;
+    line-height: 1.45;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.3s, transform 0.3s;
+    pointer-events: none;
+  }
+  .signup-status.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ZONA DEL JUGADOR */
+  #zona {
+    padding: 120px 0;
+    background: linear-gradient(to bottom, var(--dark), #0a2e1a);
+  }
+  .zona-header { text-align: center; margin-bottom: 4rem; }
+  .zona-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    color: var(--white);
+  }
+  .zona-subtitle { color: var(--gray-light); margin-top: 1rem; font-weight: 300; }
+  .preguntas-container {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .pregunta-card {
+    background: rgba(26,92,53,0.08);
+    border: 1px solid rgba(45,138,85,0.2);
+    margin-bottom: 1.2rem;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .pregunta-card.active { border-color: rgba(200,232,74,0.4); }
+  .pregunta-header {
+    padding: 1.8rem 2rem;
+    cursor: none;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
+    transition: background 0.3s;
+  }
+  .pregunta-header:hover { background: rgba(45,138,85,0.06); }
+  .pregunta-num {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: var(--green-bright);
+    line-height: 1;
+    min-width: 2.5rem;
+  }
+  .pregunta-text {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--white);
+    line-height: 1.5;
+    flex: 1;
+  }
+  .pregunta-toggle {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 1px solid rgba(45,138,85,0.4);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent);
+    font-size: 1rem;
+    transition: transform 0.3s, background 0.3s;
+    flex-shrink: 0;
+  }
+  .pregunta-card.active .pregunta-toggle { transform: rotate(45deg); background: rgba(200,232,74,0.1); }
+  .pregunta-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s var(--ease-smooth);
+  }
+  .pregunta-card.active .pregunta-body { max-height: 400px; }
+  .pregunta-inner { padding: 0 2rem 2rem 4.5rem; }
+  .options-list { list-style: none; }
+  .option-item {
+    display: flex; align-items: flex-start; gap: 0.8rem;
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.5rem;
+    border: 1px solid rgba(45,138,85,0.15);
+    cursor: none;
+    transition: all 0.3s;
+    font-size: 0.9rem;
+    color: var(--gray-light);
+    line-height: 1.4;
+    position: relative;
+    overflow: hidden;
+  }
+  .option-item::before {
+    content: '';
+    position: absolute; left: 0; top: 0;
+    width: 0; height: 100%;
+    background: rgba(200,232,74,0.06);
+    transition: width 0.3s;
+  }
+  .option-item:hover { border-color: rgba(200,232,74,0.3); color: var(--white); }
+  .option-item:hover::before { width: 100%; }
+  .option-item.selected { border-color: var(--accent); background: rgba(200,232,74,0.08); color: var(--white); }
+  .option-indicator {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(45,138,85,0.4);
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s;
+    margin-top: 1px;
+  }
+  .option-item.selected .option-indicator {
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+  .option-item.selected .option-indicator::after {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--dark);
+  }
+  .reflexion-box {
+    background: rgba(200,232,74,0.05);
+    border-left: 2px solid var(--accent);
+    padding: 1rem 1.2rem;
+    margin-top: 1rem;
+    font-size: 0.88rem;
+    color: var(--off-white);
+    line-height: 1.6;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.4s;
+    font-style: italic;
+  }
+  .reflexion-box.visible { opacity: 1; transform: translateY(0); }
+  .reflexion-box strong { color: var(--accent); font-style: normal; }
+  .zona-final {
+    text-align: center;
+    margin-top: 3rem;
+    padding: 2.5rem;
+    background: rgba(45,138,85,0.06);
+    border: 1px solid rgba(45,138,85,0.15);
+  }
+  .zona-final-text {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--off-white);
+    line-height: 1.6;
+    margin-bottom: 2rem;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid rgba(45,138,85,0.15);
+    padding: 4rem;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 3rem;
+  }
+  .footer-brand h3 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+  .footer-brand h3 span { color: var(--accent); }
+  .footer-brand p { font-size: 0.88rem; color: var(--gray-mid); line-height: 1.7; font-weight: 300; max-width: 300px; }
+  .footer-col h4 {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.2rem;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 0.7rem; }
+  .footer-col a {
+    font-size: 0.88rem;
+    color: var(--gray-mid);
+    text-decoration: none;
+    transition: color 0.3s;
+    font-weight: 300;
+  }
+  .footer-col a:hover { color: var(--white); }
+  .footer-col--contact {
+    background: rgba(26,92,53,0.08);
+    border: 1px solid rgba(45,138,85,0.2);
+    padding: 1.2rem;
+  }
+  .founders-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .founder-item {
+    padding: 0.7rem 0.8rem;
+    border-left: 2px solid rgba(200,232,74,0.35);
+    background: rgba(7,26,14,0.5);
+  }
+  .founder-name {
+    display: block;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+  }
+  .founder-phone {
+    display: inline-block;
+    font-size: 0.88rem;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+  }
+  .founder-phone:hover {
+    color: #d4f55a;
+  }
+  .founders-credential {
+    margin-top: 0.9rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid rgba(45,138,85,0.25);
+    font-size: 0.76rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--green-light);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(45,138,85,0.1);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-bottom p { font-size: 0.78rem; color: var(--gray-mid); }
+  .footer-bottom span { color: var(--accent); }
+  .social-links { display: flex; gap: 1rem; }
+  .social-link {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(45,138,85,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+    color: var(--gray-mid);
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .social-link:hover { border-color: var(--accent); color: var(--accent); background: rgba(200,232,74,0.05); }
+
+  /* RESPONSIVE */
+  @media (min-width: 901px) {
+    #hero {
+      justify-content: center;
+      min-height: 100vh;
+      height: auto;
+      padding: clamp(6rem, 10vh, 7.5rem) 0 clamp(5rem, 8vh, 6rem);
+      overflow-x: hidden;
+      overflow-y: visible;
+    }
+    .hero-content {
+      width: min(1180px, calc(100vw - 4rem));
+      max-width: none;
+      margin: 0 auto;
+      padding: 0 clamp(1.5rem, 3vw, 3rem);
+      display: grid;
+      grid-template-columns: minmax(380px, 1.2fr) minmax(320px, 0.9fr);
+      column-gap: clamp(2rem, 4.5vw, 5rem);
+      align-items: end;
+    }
+    .hero-eyebrow,
+    .hero-title {
+      grid-column: 1;
+    }
+    .hero-title {
+      font-size: clamp(4.2rem, 7vw, 7.2rem);
+      margin-bottom: 0;
+    }
+    .hero-subtitle,
+    .hero-actions {
+      grid-column: 2;
+    }
+    .hero-subtitle {
+      max-width: 42ch;
+      margin-bottom: 1.8rem;
+    }
+    .hero-actions {
+      justify-content: flex-start;
+      /* flex-wrap: wrap; */
+      padding-bottom: 0.35rem;
+    }
+    .hero-scroll {
+      bottom: 1.8rem;
+    }
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    nav.scrolled { padding: 0.8rem 1.5rem; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .mobile-menu {
+      position: fixed; inset: 0;
+      background: rgba(7,26,14,0.97);
+      backdrop-filter: blur(20px);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 2.5rem;
+      pointer-events: none;
+      transform: translateY(-100%);
+      transition: transform 0.5s var(--ease-smooth);
+    }
+    .mobile-menu.open {
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .mobile-menu a {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .mobile-menu a:hover { color: var(--accent); }
+    .section-inner { padding: 0 1.5rem; }
+    .filosofia-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .filosofia-visual { order: -1; }
+    .stat-bubble.br { display: none; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .signup-grid { grid-template-columns: 1fr; }
+    .signup-story { border-right: none; border-bottom: 1px solid rgba(45,138,85,0.2); }
+    .signup-form { grid-template-columns: 1fr; }
+    .age-card:hover { transform: none; }
+    .age-card:hover .card-expand { max-height: none; }
+    .card-expand { max-height: none; opacity: 1; margin-top: 1.2rem; }
+    .decisions { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .hero-title { font-size: clamp(3.5rem, 14vw, 5rem); }
+  }
+  @media (max-width: 480px) {
+    .signup-story,
+    .signup-form-panel { padding: 1.4rem 1.2rem; }
+    .pregunta-inner { padding: 0 1rem 1.5rem; }
+    .zone-final { padding: 1.5rem; }
+    .scene-wrapper { padding: 1.5rem; }
+  }
+  @media (min-width: 1200px) {
+    .hero-title {
+      line-height: 1.02;
+    }
+    .hero-content {
+      grid-template-columns: minmax(430px, 1.2fr) minmax(360px, 0.9fr);
+    }
+    .hero-subtitle {
+      font-size: 1.1rem;
+    }
+    .hero-actions {
+      margin-top: 2rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#hero" onclick="closeMobileMenu()">Inicio</a>
+  <a href="#filosofia" onclick="closeMobileMenu()">Filosofía</a>
+  <a href="#espejo" onclick="closeMobileMenu()">Entrenamiento</a>
+  <a href="#edades" onclick="closeMobileMenu()">Edades</a>
+  <a href="#zona" onclick="closeMobileMenu()">Tu Zona</a>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">LEGADO <span>2050</span></a>
+  <ul class="nav-links">
+    <li><a href="#filosofia">Filosofía</a></li>
+    <li><a href="#espejo">Entrenamiento</a></li>
+    <li><a href="#edades">Categorías</a></li>
+    <li><a href="#zona">Tu Zona</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('inscripcionForm').scrollIntoView({behavior:'smooth', block:'center'})">Únete</button>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-field"></div>
+  <div class="hero-circle"></div>
+  <div class="hero-circle"></div>
+  <div class="hero-circle"></div>
+  <div class="hero-dot"></div>
+  <div class="hero-dot"></div>
+  <div class="hero-dot"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Formación · Valores · Legado</div>
+    <h1 class="hero-title">
+      EL FÚTBOL<br>
+      <em>TE FORMA.</em><br>
+      LA VIDA<br>
+      TE RECUERDA.
+    </h1>
+    <p class="hero-subtitle">
+      Academia de fútbol para edades de 4 a 17 años. No formamos solo jugadores — formamos personas que usan el fútbol como lenguaje del carácter.
+    </p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('espejo').scrollIntoView({behavior:'smooth'})">
+        Vive la Experiencia
+      </button>
+      <button class="btn-ghost" onclick="document.getElementById('edades').scrollIntoView({behavior:'smooth'})">
+        Ver Categorías
+      </button>
+    </div>
+  </div>
+  <div class="hero-scroll" onclick="document.getElementById('filosofia').scrollIntoView({behavior:'smooth'})">
+    <div class="scroll-line"></div>
+    <span>Descubrir</span>
+  </div>
+</section>
+
+<!-- FILOSOFÍA -->
+<section id="filosofia-legacy" style="display:none !important" aria-hidden="true">
+  <div class="section-inner">
+    <div class="filosofia-grid">
+      <div class="filosofia-left">
+        <div class="section-tag reveal">Nuestra Filosofía</div>
+        <h2 class="filosofia-title reveal">
+          EL CAMPO ES<br><em>el aula</em><br>MÁS HONESTA
+        </h2>
+        <p class="filosofia-text reveal">
+          En Legado 2050, creemos que el deporte revela quién eres — y moldea quién serás. <strong>Cada entrenamiento es una conversación entre el cuerpo, la mente y el carácter.</strong> No hay lugar para máscaras en el campo.
+        </p>
+        <div class="filosofia-values">
+          <div class="value-item reveal">
+            <div class="value-num">01</div>
+            <div class="value-content">
+              <h4>Identidad sobre resultado</h4>
+              <p>Formamos jugadores que saben quiénes son, incluso cuando pierden.</p>
+            </div>
+          </div>
+          <div class="value-item reveal" style="transition-delay:0.1s">
+            <div class="value-num">02</div>
+            <div class="value-content">
+              <h4>Equipo como espejo</h4>
+              <p>Aprendemos a vernos en el otro. La empatía no es opcional en el fútbol real.</p>
+            </div>
+          </div>
+          <div class="value-item reveal" style="transition-delay:0.2s">
+            <div class="value-num">03</div>
+            <div class="value-content">
+              <h4>Excelencia con propósito</h4>
+              <p>Mejorar no es un ego — es un regalo que le das a tu equipo y a ti mismo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="filosofia-visual reveal-right">
+        <div class="stat-bubble tl">
+          <div class="stat-num">14+</div>
+          <div class="stat-label">Años formando</div>
+        </div>
+        <div class="field-diagram">
+          <svg viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="20" width="280" height="280" rx="2" stroke="rgba(77,184,122,0.4)" stroke-width="1.5"/>
+            <line x1="160" y1="20" x2="160" y2="300" stroke="rgba(77,184,122,0.3)" stroke-width="1"/>
+            <circle cx="160" cy="160" r="40" stroke="rgba(77,184,122,0.3)" stroke-width="1"/>
+            <circle cx="160" cy="160" r="3" fill="rgba(200,232,74,0.6)"/>
+            <rect x="120" y="20" width="80" height="30" rx="1" stroke="rgba(77,184,122,0.25)" stroke-width="1"/>
+            <rect x="120" y="270" width="80" height="30" rx="1" stroke="rgba(77,184,122,0.25)" stroke-width="1"/>
+            <rect x="140" y="20" width="40" height="15" rx="1" stroke="rgba(200,232,74,0.3)" stroke-width="1"/>
+            <rect x="140" y="305" width="40" height="15" rx="1" stroke="rgba(200,232,74,0.3)" stroke-width="1"/>
+            <circle cx="80" cy="100" r="5" fill="rgba(200,232,74,0.7)"/>
+            <circle cx="130" cy="140" r="5" fill="rgba(200,232,74,0.7)"/>
+            <circle cx="190" cy="120" r="5" fill="rgba(200,232,74,0.7)"/>
+            <circle cx="240" cy="100" r="5" fill="rgba(200,232,74,0.7)"/>
+            <circle cx="160" cy="80" r="5" fill="rgba(200,232,74,0.9)"/>
+            <circle cx="80" cy="220" r="5" fill="rgba(74,143,255,0.7)"/>
+            <circle cx="160" cy="200" r="5" fill="rgba(74,143,255,0.7)"/>
+            <circle cx="240" cy="220" r="5" fill="rgba(74,143,255,0.7)"/>
+            <line x1="80" y1="100" x2="130" y2="140" stroke="rgba(200,232,74,0.25)" stroke-width="1" stroke-dasharray="3,3"/>
+            <line x1="130" y1="140" x2="160" y2="80" stroke="rgba(200,232,74,0.25)" stroke-width="1" stroke-dasharray="3,3"/>
+            <line x1="160" y1="80" x2="190" y2="120" stroke="rgba(200,232,74,0.25)" stroke-width="1" stroke-dasharray="3,3"/>
+          </svg>
+        </div>
+        <div class="stat-bubble br">
+          <div class="stat-num">4–17</div>
+          <div class="stat-label">Años de formación</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="filosofia">
+  <style>
+    #filosofia {
+      --carrera-ink: #f4f7f2;
+      --carrera-muted: #a4b8a5;
+      --carrera-line: rgba(77, 184, 122, 0.28);
+      --carrera-alert: #e8c84a;
+      --carrera-cold: #83c9ff;
+      --carrera-soft: rgba(6, 20, 11, 0.86);
+      --carrera-soft-2: rgba(9, 29, 16, 0.92);
+      overflow: hidden;
+    }
+    #filosofia .carrera-shell {
+      margin-top: 1.3rem;
+      background:
+        radial-gradient(circle at 80% 0%, rgba(200, 232, 74, 0.07) 0%, transparent 46%),
+        radial-gradient(circle at 10% 100%, rgba(77, 184, 122, 0.08) 0%, transparent 40%),
+        var(--carrera-soft);
+      border: 1px solid var(--carrera-line);
+      backdrop-filter: blur(10px);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    #filosofia .carrera-shell::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent 0,
+        transparent 22px,
+        rgba(77, 184, 122, 0.03) 23px
+      );
+      opacity: 0.7;
+    }
+    #filosofia .carrera-hidden { display: none; }
+    #filosofia .carrera-topline {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+    #filosofia .carrera-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 5.2vw, 4.6rem);
+      line-height: 0.92;
+      letter-spacing: 0.02em;
+      color: var(--carrera-ink);
+      text-transform: uppercase;
+    }
+    #filosofia .carrera-title em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--green-light);
+      text-transform: none;
+      font-size: 0.78em;
+    }
+    #filosofia .carrera-tagline {
+      max-width: 420px;
+      color: var(--carrera-muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+    #filosofia .carrera-screen {
+      position: relative;
+      z-index: 1;
+    }
+    #filosofia .carrera-intro-card,
+    #filosofia .carrera-tunnel-card,
+    #filosofia .carrera-result-card {
+      background: linear-gradient(160deg, rgba(7, 25, 14, 0.88), rgba(11, 38, 22, 0.9));
+      border: 1px solid rgba(77, 184, 122, 0.34);
+      padding: 2rem;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    #filosofia .carrera-intro-card h3,
+    #filosofia .carrera-tunnel-card h3,
+    #filosofia .carrera-result-card h3 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.4vw, 3.3rem);
+      line-height: 1;
+      letter-spacing: 0.03em;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      color: var(--carrera-ink);
+    }
+    #filosofia .carrera-intro-card p,
+    #filosofia .carrera-tunnel-card p,
+    #filosofia .carrera-result-card p {
+      color: var(--carrera-muted);
+      line-height: 1.75;
+      font-weight: 300;
+      max-width: 760px;
+    }
+    #filosofia .carrera-bulletline {
+      margin-top: 1.4rem;
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    #filosofia .carrera-bulletline span {
+      border: 1px solid rgba(77, 184, 122, 0.3);
+      background: rgba(45, 138, 85, 0.08);
+      color: var(--off-white);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.66rem;
+      padding: 0.35rem 0.55rem;
+    }
+    #filosofia .carrera-btn,
+    #filosofia .carrera-decisions button {
+      border: 1px solid rgba(77, 184, 122, 0.35);
+      background: rgba(12, 38, 22, 0.75);
+      color: var(--carrera-ink);
+      font-family: var(--font-body);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.86rem 1rem;
+      cursor: none;
+      transition: transform 0.28s var(--ease-smooth), border-color 0.28s, background 0.28s;
+    }
+    #filosofia .carrera-btn:hover,
+    #filosofia .carrera-decisions button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      background: rgba(17, 51, 29, 0.88);
+    }
+    #filosofia .carrera-btn.primary {
+      background: rgba(200, 232, 74, 0.88);
+      color: #102614;
+      border-color: rgba(200, 232, 74, 0.9);
+    }
+    #filosofia .carrera-btn-row {
+      margin-top: 1.6rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+    #filosofia .carrera-match {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: 1.3rem;
+      align-items: stretch;
+    }
+    #filosofia .carrera-stage-panel {
+      background: linear-gradient(165deg, var(--carrera-soft-2), rgba(9, 30, 18, 0.85));
+      border: 1px solid rgba(77, 184, 122, 0.31);
+      padding: 1rem;
+      min-height: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    #filosofia .carrera-hud {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+      align-items: center;
+      border-bottom: 1px solid rgba(77, 184, 122, 0.2);
+      padding-bottom: 0.8rem;
+    }
+    #filosofia .carrera-progress {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.38rem;
+    }
+    #filosofia .carrera-progress span {
+      height: 3px;
+      border-radius: 20px;
+      background: rgba(119, 137, 118, 0.35);
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+    #filosofia .carrera-progress span.done {
+      background: rgba(77, 184, 122, 0.7);
+    }
+    #filosofia .carrera-progress span.active {
+      background: var(--accent);
+      box-shadow: 0 0 14px rgba(200, 232, 74, 0.62);
+    }
+    #filosofia .carrera-hud-right {
+      text-align: right;
+      min-width: 150px;
+    }
+    #filosofia .carrera-minute {
+      font-family: var(--font-display);
+      letter-spacing: 0.08em;
+      color: var(--white);
+      font-size: 1.35rem;
+      line-height: 1;
+    }
+    #filosofia .carrera-score {
+      color: var(--carrera-muted);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-top: 0.15rem;
+    }
+    #filosofia .carrera-pulse {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.2rem;
+      margin-top: 0.35rem;
+    }
+    #filosofia .carrera-pulse i {
+      width: 10px;
+      height: 2px;
+      border-radius: 20px;
+      background: rgba(150, 165, 147, 0.35);
+      transition: background 0.25s, box-shadow 0.25s;
+      display: block;
+    }
+    #filosofia .carrera-pulse i.on {
+      background: rgba(232, 200, 74, 0.95);
+      box-shadow: 0 0 10px rgba(232, 200, 74, 0.45);
+    }
+    #filosofia .carrera-stage-wrap {
+      position: relative;
+      flex: 1;
+      border: 1px solid rgba(77, 184, 122, 0.28);
+      background: radial-gradient(circle at 50% 45%, rgba(36, 101, 58, 0.48), rgba(10, 35, 20, 0.97));
+      overflow: hidden;
+      min-height: 260px;
+    }
+    #filosofia .carrera-stage-wrap::before {
+      content: '';
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(180, 214, 182, 0.2);
+      pointer-events: none;
+    }
+    #filosofia .carrera-stage-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, transparent 49.6%, rgba(186, 214, 183, 0.23) 50%, transparent 50.4%),
+        radial-gradient(circle at 50% 50%, transparent 0 43px, rgba(186, 214, 183, 0.21) 44px, transparent 46px);
+      opacity: 0.55;
+    }
+    #filosofia .carrera-crowd {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        -70deg,
+        rgba(200, 232, 74, 0.05) 0,
+        rgba(200, 232, 74, 0.05) 2px,
+        transparent 3px,
+        transparent 8px
+      );
+      opacity: var(--crowd-alpha, 0.1);
+      transition: opacity 0.3s;
+      mix-blend-mode: screen;
+      animation: crowdPulse calc(4.5s / var(--tempo-speed, 1)) ease-in-out infinite;
+    }
+    #filosofia .carrera-token,
+    #filosofia .carrera-ball {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      transition: left 0.42s var(--ease-smooth), top 0.42s var(--ease-smooth), opacity 0.3s, box-shadow 0.3s;
+      z-index: 2;
+    }
+    #filosofia .carrera-token {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.53rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    #filosofia .carrera-token.you {
+      width: 33px;
+      height: 33px;
+      background: rgba(200, 232, 74, 0.9);
+      color: #0d2b18;
+      border-color: rgba(200, 232, 74, 1);
+      box-shadow: 0 0 15px rgba(200, 232, 74, 0.52);
+    }
+    #filosofia .carrera-token.mate {
+      background: rgba(77, 184, 122, 0.6);
+      color: #ecf5ed;
+    }
+    #filosofia .carrera-token.rival {
+      background: rgba(10, 26, 45, 0.65);
+      border-color: rgba(131, 201, 255, 0.75);
+      color: var(--carrera-cold);
+    }
+    #filosofia .carrera-ball {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+      z-index: 3;
+    }
+    #filosofia .carrera-stage-wrap.bond-near .carrera-token.mate {
+      box-shadow: 0 0 12px rgba(77, 184, 122, 0.45);
+    }
+    #filosofia .carrera-stage-wrap.bond-far .carrera-token.mate {
+      opacity: 0.52;
+    }
+    #filosofia .carrera-stage-wrap.bond-fracture .carrera-token.mate[data-token="mateB"] {
+      opacity: 0.45;
+      filter: grayscale(0.25);
+    }
+    #filosofia .carrera-stage-wrap.aura-focus .carrera-token.you {
+      box-shadow: 0 0 16px rgba(77, 184, 122, 0.52);
+    }
+    #filosofia .carrera-stage-wrap.aura-flare .carrera-token.you {
+      box-shadow: 0 0 22px rgba(232, 200, 74, 0.68);
+    }
+    #filosofia .carrera-stage-wrap.aura-cold .carrera-token.you {
+      box-shadow: 0 0 14px rgba(131, 201, 255, 0.6);
+    }
+    #filosofia .carrera-stage-wrap.vibe-distort .carrera-stage-wrap-inner {
+      filter: contrast(1.18) saturate(1.12);
+    }
+    #filosofia .carrera-stage-wrap.vibe-distort .carrera-crowd {
+      opacity: calc(var(--crowd-alpha, 0.1) + 0.2);
+      mix-blend-mode: color-dodge;
+    }
+    #filosofia .carrera-stage-wrap.vibe-shake {
+      animation: stageShake 0.3s linear 2;
+    }
+    #filosofia .carrera-stage-wrap-inner {
+      position: absolute;
+      inset: 0;
+      --tempo-speed: 1;
+      animation: pitchBreath calc(8s / var(--tempo-speed)) ease-in-out infinite;
+      transition: filter 0.3s;
+    }
+    #filosofia .carrera-info-panel {
+      background: rgba(8, 25, 14, 0.84);
+      border: 1px solid rgba(77, 184, 122, 0.25);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    #filosofia .carrera-round-label {
+      font-size: 0.67rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-weight: 700;
+    }
+    #filosofia .carrera-context {
+      color: var(--white);
+      font-size: 1rem;
+      line-height: 1.5;
+      font-weight: 400;
+    }
+    #filosofia .carrera-event {
+      color: var(--gray-light);
+      font-size: 0.93rem;
+      line-height: 1.6;
+      padding-left: 0.8rem;
+      border-left: 1px solid rgba(232, 200, 74, 0.35);
+    }
+    #filosofia .carrera-decisions {
+      display: grid;
+      gap: 0.56rem;
+    }
+    #filosofia .carrera-decisions button {
+      text-align: left;
+      text-transform: none;
+      letter-spacing: 0.01em;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      font-weight: 400;
+      min-height: 52px;
+      padding: 0.75rem 0.9rem;
+    }
+    #filosofia .carrera-decisions button.selected {
+      border-color: var(--accent);
+      background: rgba(22, 63, 37, 0.9);
+      box-shadow: inset 0 0 0 1px rgba(200, 232, 74, 0.25);
+    }
+    #filosofia .carrera-decisions button:disabled {
+      opacity: 0.75;
+    }
+    #filosofia .carrera-consequence {
+      min-height: 72px;
+      border: 1px solid rgba(77, 184, 122, 0.22);
+      background: rgba(45, 138, 85, 0.09);
+      padding: 0.85rem 0.95rem;
+      color: var(--off-white);
+      font-size: 0.88rem;
+      line-height: 1.6;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.3s, transform 0.3s;
+    }
+    #filosofia .carrera-consequence.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    #filosofia .carrera-result-card h3 {
+      margin-bottom: 0.5rem;
+    }
+    #filosofia .carrera-result-head {
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-size: 0.65rem;
+      margin-bottom: 0.7rem;
+      font-weight: 700;
+    }
+    #filosofia .carrera-result-line {
+      margin-top: 1rem;
+      padding-left: 0.8rem;
+      border-left: 1px solid rgba(200, 232, 74, 0.32);
+      color: var(--off-white);
+      line-height: 1.65;
+    }
+    #filosofia .carrera-result-memory {
+      margin-top: 1rem;
+      color: var(--gray-light);
+      font-size: 0.86rem;
+      line-height: 1.65;
+    }
+    @keyframes crowdPulse {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2px); }
+    }
+    @keyframes stageShake {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(2px, -1px); }
+      50% { transform: translate(-1px, 1px); }
+      75% { transform: translate(1px, 1px); }
+      100% { transform: translate(0, 0); }
+    }
+    @keyframes pitchBreath {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.01); }
+    }
+    @media (max-width: 1080px) {
+      #filosofia .carrera-match {
+        grid-template-columns: 1fr;
+      }
+      #filosofia .carrera-info-panel {
+        min-height: 360px;
+      }
+    }
+    @media (max-width: 720px) {
+      #filosofia .carrera-shell { padding: 1.2rem; }
+      #filosofia .carrera-topline { flex-direction: column; align-items: flex-start; }
+      #filosofia .carrera-title { font-size: clamp(2.2rem, 11vw, 3.3rem); }
+      #filosofia .carrera-intro-card,
+      #filosofia .carrera-tunnel-card,
+      #filosofia .carrera-result-card { padding: 1.2rem; min-height: 0; }
+      #filosofia .carrera-stage-panel { padding: 0.8rem; min-height: 360px; }
+      #filosofia .carrera-stage-wrap { min-height: 220px; }
+      #filosofia .carrera-hud-right { min-width: 120px; }
+    }
+  </style>
+
+  <div class="section-inner">
+    <div class="section-tag reveal">Modo Carrera Emocional</div>
+    <div class="carrera-shell reveal">
+      <div class="carrera-topline">
+        <h2 class="carrera-title">Juega El Partido<br><em>que te delata</em></h2>
+        <p class="carrera-tagline">No vas a responder preguntas: vas a tomar decisiones bajo ruido, orgullo y presion real. El campo te devuelve quien eres cuando nadie te explica que hacer.</p>
+      </div>
+
+      <div class="carrera-screen" id="carreraIntro">
+        <div class="carrera-intro-card">
+          <div>
+            <h3>Previa Nocturna</h3>
+            <p>Luces frias. Tribuna llena. El pitazo todavia no suena y ya sientes el peso en el pecho. Este modo recorre un partido completo desde tu cabeza: cada eleccion deja huella aunque no veas los numeros.</p>
+            <div class="carrera-bulletline">
+              <span>Estado oculto</span>
+              <span>Consecuencias visuales</span>
+              <span>Diagnostico personal</span>
+            </div>
+          </div>
+          <div class="carrera-btn-row">
+            <button class="carrera-btn primary" id="carreraStartBtn" type="button">Encender Modo Carrera</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="carrera-screen carrera-hidden" id="carreraTunnel">
+        <div class="carrera-tunnel-card">
+          <div>
+            <h3>Entrada Al Campo</h3>
+            <p>Minuto 0. En el tunel todo suena mas fuerte de lo normal. El partido no empieza cuando tocas el balon: empieza cuando eliges quien quieres ser frente al grupo.</p>
+          </div>
+          <div class="carrera-btn-row">
+            <button class="carrera-btn primary" id="carreraEnterBtn" type="button">Salir Al Campo</button>
+            <button class="carrera-btn" id="carreraBackBtn" type="button">Volver A La Previa</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="carrera-screen carrera-hidden" id="carreraMatch">
+        <div class="carrera-match">
+          <div class="carrera-stage-panel">
+            <div class="carrera-hud">
+              <div class="carrera-progress" id="carreraProgress"></div>
+              <div class="carrera-hud-right">
+                <div class="carrera-minute" id="carreraMinute">MIN 00</div>
+                <div class="carrera-score" id="carreraScore">PARTIDO EN CURSO</div>
+                <div class="carrera-pulse" id="carreraPulse">
+                  <i></i><i></i><i></i><i></i><i></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="carrera-stage-wrap aura-focus" id="carreraStageWrap">
+              <div class="carrera-stage-wrap-inner" id="carreraStageInner">
+                <div class="carrera-crowd" id="carreraCrowd"></div>
+                <div class="carrera-token you" data-token="you">TU</div>
+                <div class="carrera-token mate" data-token="mateA">8</div>
+                <div class="carrera-token mate" data-token="mateB">10</div>
+                <div class="carrera-token rival" data-token="rival">R</div>
+                <div class="carrera-ball" data-token="ball"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="carrera-info-panel">
+            <div class="carrera-round-label" id="carreraRoundLabel">Ronda 1 · Inicio</div>
+            <p class="carrera-context" id="carreraContext">Cargando contexto...</p>
+            <p class="carrera-event" id="carreraEvent">Cargando evento emocional...</p>
+            <div class="carrera-decisions" id="carreraDecisions"></div>
+            <div class="carrera-consequence" id="carreraConsequence"></div>
+            <div class="carrera-btn-row">
+              <button class="carrera-btn primary" id="carreraNextBtn" type="button" disabled>Continuar Partido</button>
+              <button class="carrera-btn" id="carreraResetMidBtn" type="button">Reiniciar Partido</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="carrera-screen carrera-hidden" id="carreraResult">
+        <div class="carrera-result-card">
+          <div>
+            <div class="carrera-result-head">Diagnostico del vestuario</div>
+            <h3 id="carreraResultTitle">Tu partido termino.</h3>
+            <p id="carreraResultBody">Analizando comportamiento...</p>
+            <p class="carrera-result-line" id="carreraResultLine"></p>
+            <p class="carrera-result-memory" id="carreraResultMemory"></p>
+          </div>
+          <div class="carrera-btn-row">
+            <button class="carrera-btn primary" id="carreraPlayAgainBtn" type="button">Jugar Otro Partido</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const root = document.getElementById('filosofia');
+      if (!root) return;
+
+      const screens = {
+        intro: root.querySelector('#carreraIntro'),
+        tunnel: root.querySelector('#carreraTunnel'),
+        match: root.querySelector('#carreraMatch'),
+        result: root.querySelector('#carreraResult')
+      };
+
+      const ui = {
+        progress: root.querySelector('#carreraProgress'),
+        minute: root.querySelector('#carreraMinute'),
+        score: root.querySelector('#carreraScore'),
+        pulse: root.querySelector('#carreraPulse'),
+        roundLabel: root.querySelector('#carreraRoundLabel'),
+        context: root.querySelector('#carreraContext'),
+        event: root.querySelector('#carreraEvent'),
+        decisions: root.querySelector('#carreraDecisions'),
+        consequence: root.querySelector('#carreraConsequence'),
+        nextBtn: root.querySelector('#carreraNextBtn'),
+        stageWrap: root.querySelector('#carreraStageWrap'),
+        stageInner: root.querySelector('#carreraStageInner'),
+        crowd: root.querySelector('#carreraCrowd'),
+        resultTitle: root.querySelector('#carreraResultTitle'),
+        resultBody: root.querySelector('#carreraResultBody'),
+        resultLine: root.querySelector('#carreraResultLine'),
+        resultMemory: root.querySelector('#carreraResultMemory')
+      };
+
+      const tokens = {
+        you: root.querySelector('[data-token="you"]'),
+        mateA: root.querySelector('[data-token="mateA"]'),
+        mateB: root.querySelector('[data-token="mateB"]'),
+        rival: root.querySelector('[data-token="rival"]'),
+        ball: root.querySelector('[data-token="ball"]')
+      };
+
+      const rounds = [
+        {
+          minute: 8,
+          score: '0-0 · Inicio Limpio',
+          phase: 'Ronda 1 · Calentamiento Mental',
+          context: 'Recibes tu primer balon y fallas un control facil. El banco te mira en silencio.',
+          event: 'Evento emocional: aparece la verguenza temprana y decides si esconderte o reaparecer.',
+          intensity: 1,
+          layout: { you: [47, 68], mateA: [33, 58], mateB: [61, 55], rival: [49, 44], ball: [47, 68] },
+          choices: [
+            {
+              text: 'Pedirla de nuevo al instante y jugar simple para reordenar al equipo.',
+              effect: { ego: 1, equipo: 2, presion: -1, disciplina: 2, liderazgo: 1 },
+              visual: { bond: 'near', aura: 'focus', crowd: 0.12, tempo: 0.92, shake: false, distort: false },
+              consequence: 'Tu error deja de ser noticia. El grupo se acerca porque leyo serenidad, no miedo.',
+              memory: 'reapareciste justo despues de equivocarte'
+            },
+            {
+              text: 'Bajar el ritmo, esconderte unos minutos y evitar riesgo.',
+              effect: { ego: -1, equipo: -2, presion: 2, disciplina: -1, liderazgo: -1 },
+              visual: { bond: 'far', aura: 'cold', crowd: 0.22, tempo: 0.86, shake: false, distort: false },
+              consequence: 'Nadie te culpa, pero el equipo siente un hueco. El partido sigue sin ti.',
+              memory: 'preferiste desaparecer para no volver a fallar'
+            },
+            {
+              text: 'Intentar una accion individual para borrar el error de un golpe.',
+              effect: { ego: 3, equipo: -1, presion: 1, disciplina: -1, liderazgo: 0 },
+              visual: { bond: 'fracture', aura: 'flare', crowd: 0.25, tempo: 1.18, shake: true, distort: false },
+              consequence: 'Sube tu energia, pero el vestuario percibe urgencia de protagonismo.',
+              memory: 'quisiste reparar todo tu solo'
+            }
+          ]
+        },
+        {
+          minute: 27,
+          score: '0-1 · Partido Tenso',
+          phase: 'Ronda 2 · Friccion Colectiva',
+          context: 'Un companero te reclama por no soltarla antes. El arbitro deja seguir y el juego no se detiene.',
+          event: 'Evento emocional: orgullo herido en movimiento. Respondes sin tiempo para respirar.',
+          intensity: 2,
+          layout: { you: [44, 62], mateA: [36, 50], mateB: [61, 48], rival: [51, 42], ball: [44, 62] },
+          choices: [
+            {
+              text: 'Responder jugando para el equipo: pase corto y gesto de calma.',
+              effect: { ego: -1, equipo: 2, presion: -1, disciplina: 2, liderazgo: 1 },
+              visual: { bond: 'near', aura: 'focus', crowd: 0.15, tempo: 0.95, shake: false, distort: false },
+              consequence: 'No ganas la discusion, ganas el siguiente minuto. El roce baja.',
+              memory: 'contuviste el orgullo para sostener al grupo'
+            },
+            {
+              text: 'Encender la disputa y pedir la pelota cada jugada para imponerte.',
+              effect: { ego: 3, equipo: -2, presion: 2, disciplina: -2, liderazgo: 0 },
+              visual: { bond: 'far', aura: 'flare', crowd: 0.35, tempo: 1.24, shake: true, distort: true },
+              consequence: 'La intensidad sube, pero el equipo se parte en dos ritmos.',
+              memory: 'convertiste el roce en pulso de poder'
+            },
+            {
+              text: 'No discutir, pero hablarle al oido en la siguiente pausa para coordinar.',
+              effect: { ego: 0, equipo: 2, presion: 0, disciplina: 1, liderazgo: 2 },
+              visual: { bond: 'near', aura: 'focus', crowd: 0.17, tempo: 1, shake: false, distort: false },
+              consequence: 'No se ve desde fuera, pero adentro se ordenan dos cabezas.',
+              memory: 'elegiste conversar en vez de pelear'
+            }
+          ]
+        },
+        {
+          minute: 54,
+          score: '1-1 · Reinicio Del Partido',
+          phase: 'Ronda 3 · Coste Del Empate',
+          context: 'Empatan. El ritmo cambia y el rival empieza a presionar tu salida con tres hombres.',
+          event: 'Evento emocional: sensacion de ahogo. Te toca decidir entre control y descarga impulsiva.',
+          intensity: 3,
+          layout: { you: [42, 67], mateA: [29, 55], mateB: [58, 57], rival: [46, 47], ball: [42, 67] },
+          choices: [
+            {
+              text: 'Pedir apoyo, tocar de primera y mover al bloque rival.',
+              effect: { ego: 0, equipo: 2, presion: -1, disciplina: 2, liderazgo: 1 },
+              visual: { bond: 'near', aura: 'focus', crowd: 0.2, tempo: 1.05, shake: false, distort: false },
+              consequence: 'La salida no es brillante, pero respira. El equipo vuelve a verse.',
+              memory: 'apostaste por circular cuando el aire faltaba'
+            },
+            {
+              text: 'Saltar lineas con un envio largo para cortar la presion de una vez.',
+              effect: { ego: 1, equipo: 0, presion: 1, disciplina: -1, liderazgo: 0 },
+              visual: { bond: 'fracture', aura: 'cold', crowd: 0.28, tempo: 1.12, shake: false, distort: false },
+              consequence: 'A veces funciona, pero el partido se vuelve de ida y vuelta emocional.',
+              memory: 'cortaste la tension apostando a la ruptura'
+            },
+            {
+              text: 'Conducir hacia el centro para romper tu marca en solitario.',
+              effect: { ego: 2, equipo: -1, presion: 2, disciplina: -2, liderazgo: 0 },
+              visual: { bond: 'far', aura: 'flare', crowd: 0.36, tempo: 1.3, shake: true, distort: true },
+              consequence: 'Tu gesto enciende la tribuna, pero deja al equipo expuesto al rebote.',
+              memory: 'buscaste romper solo cuando el bloque pedia apoyo'
+            }
+          ]
+        },
+        {
+          minute: 78,
+          score: '1-1 · Fase De Presion',
+          phase: 'Ronda 4 · Punto De Quiebre',
+          context: 'El estadio pita cada pase atras. Desde la banda exigen verticalidad inmediata.',
+          event: 'Evento emocional: ruido externo maximo. Tu cabeza elige entre ansiedad y direccion.',
+          intensity: 4,
+          layout: { you: [50, 60], mateA: [36, 48], mateB: [64, 46], rival: [54, 38], ball: [50, 60] },
+          choices: [
+            {
+              text: 'Acelerar por impulso para resolver ya, sin esperar apoyos.',
+              effect: { ego: 2, equipo: -2, presion: 3, disciplina: -2, liderazgo: -1 },
+              visual: { bond: 'far', aura: 'flare', crowd: 0.5, tempo: 1.45, shake: true, distort: true },
+              consequence: 'La escena te traga. Corres rapido, pero el partido decide por ti.',
+              memory: 'te dejo llevar por el ruido de fuera'
+            },
+            {
+              text: 'Pedir dos toques de calma, ordenar altura y atacar tras tercer pase.',
+              effect: { ego: -1, equipo: 3, presion: -1, disciplina: 2, liderazgo: 2 },
+              visual: { bond: 'near', aura: 'focus', crowd: 0.28, tempo: 1.02, shake: false, distort: false },
+              consequence: 'No suena epico, pero recuperas gobierno. El grupo te sigue.',
+              memory: 'ordenaste al equipo cuando todos querian correr'
+            },
+            {
+              text: 'Asumir el riesgo solo y buscar la jugada heroica desde fuera.',
+              effect: { ego: 3, equipo: -1, presion: 2, disciplina: -1, liderazgo: 0 },
+              visual: { bond: 'fracture', aura: 'flare', crowd: 0.46, tempo: 1.35, shake: true, distort: true },
+              consequence: 'Tu figura crece o cae sola. Nadie queda indiferente en el vestuario.',
+              memory: 'apostaste por el gesto heroico en plena presion'
+            }
+          ]
+        },
+        {
+          minute: 89,
+          score: '2-1 · Ultimo Tramo',
+          phase: 'Ronda 5 · Decision Incomoda',
+          context: 'Tu equipo gana por uno. Un companero llega al limite fisico y te pide relevo en el retroceso.',
+          event: 'Evento emocional: gloria o responsabilidad. Aqui se define tu caracter de cierre.',
+          intensity: 5,
+          layout: { you: [57, 54], mateA: [44, 63], mateB: [69, 58], rival: [61, 41], ball: [57, 54] },
+          choices: [
+            {
+              text: 'Bajar con el y sostener el bloque aunque pierdas chance de figura.',
+              effect: { ego: -2, equipo: 3, presion: -1, disciplina: 2, liderazgo: 2 },
+              visual: { bond: 'near', aura: 'focus', crowd: 0.25, tempo: 0.95, shake: false, distort: false },
+              consequence: 'Quizas no salgas en la foto, pero el grupo cierra unido.',
+              memory: 'renunciaste al brillo para cerrar como equipo'
+            },
+            {
+              text: 'Quedarte arriba esperando la contra final para sentenciar tu gol.',
+              effect: { ego: 3, equipo: -2, presion: 2, disciplina: -1, liderazgo: -1 },
+              visual: { bond: 'far', aura: 'flare', crowd: 0.48, tempo: 1.34, shake: true, distort: true },
+              consequence: 'Si sale, eres portada. Si no, dejas una deuda que el grupo recuerda.',
+              memory: 'elegiste figura personal cuando el equipo pedia respaldo'
+            },
+            {
+              text: 'Pedir cambio tactico al banquillo y reorganizar marcas antes de seguir.',
+              effect: { ego: 0, equipo: 2, presion: 0, disciplina: 2, liderazgo: 3 },
+              visual: { bond: 'near', aura: 'cold', crowd: 0.22, tempo: 0.98, shake: false, distort: false },
+              consequence: 'Lees el momento sin drama. El equipo siente direccion, no panico.',
+              memory: 'tomaste mando tactico cuando el cierre quemaba'
+            }
+          ]
+        }
+      ];
+
+      let roundIndex = 0;
+      let selectedChoice = null;
+      const history = [];
+      const state = { ego: 0, equipo: 0, presion: 0, disciplina: 0, liderazgo: 0 };
+
+      const resetClasses = () => {
+        ui.stageWrap.classList.remove(
+          'bond-near',
+          'bond-far',
+          'bond-fracture',
+          'aura-focus',
+          'aura-flare',
+          'aura-cold',
+          'vibe-distort',
+          'vibe-shake'
+        );
+      };
+
+      const showScreen = (name) => {
+        Object.entries(screens).forEach(([key, el]) => {
+          el.classList.toggle('carrera-hidden', key !== name);
+        });
+      };
+
+      const resetState = () => {
+        roundIndex = 0;
+        selectedChoice = null;
+        history.length = 0;
+        state.ego = 0;
+        state.equipo = 0;
+        state.presion = 0;
+        state.disciplina = 0;
+        state.liderazgo = 0;
+      };
+
+      const setTokenPosition = (token, x, y) => {
+        if (!token) return;
+        token.style.left = `${x}%`;
+        token.style.top = `${y}%`;
+      };
+
+      const buildLayoutByBond = (base, bond) => {
+        const view = {
+          you: [...base.you],
+          mateA: [...base.mateA],
+          mateB: [...base.mateB],
+          rival: [...base.rival],
+          ball: [...base.ball]
+        };
+        if (bond === 'near') {
+          view.mateA = [base.you[0] - 9, base.you[1] - 8];
+          view.mateB = [base.you[0] + 9, base.you[1] - 10];
+        }
+        if (bond === 'far') {
+          view.mateA = [base.you[0] - 20, base.you[1] - 14];
+          view.mateB = [base.you[0] + 22, base.you[1] - 14];
+        }
+        if (bond === 'fracture') {
+          view.mateA = [base.you[0] - 8, base.you[1] - 11];
+          view.mateB = [base.you[0] + 24, base.you[1] - 22];
+        }
+        return view;
+      };
+
+      const paintLayout = (layout) => {
+        setTokenPosition(tokens.you, layout.you[0], layout.you[1]);
+        setTokenPosition(tokens.mateA, layout.mateA[0], layout.mateA[1]);
+        setTokenPosition(tokens.mateB, layout.mateB[0], layout.mateB[1]);
+        setTokenPosition(tokens.rival, layout.rival[0], layout.rival[1]);
+        setTokenPosition(tokens.ball, layout.ball[0], layout.ball[1]);
+      };
+
+      const renderProgress = () => {
+        const doneCount = roundIndex + (selectedChoice ? 1 : 0);
+        ui.progress.innerHTML = '';
+        rounds.forEach((_, i) => {
+          const bar = document.createElement('span');
+          if (i < doneCount) bar.classList.add('done');
+          if (i === roundIndex && !selectedChoice) bar.classList.add('active');
+          ui.progress.appendChild(bar);
+        });
+      };
+
+      const renderPulse = () => {
+        const pulseLevel = Math.max(
+          1,
+          Math.min(5, Math.round((state.presion + 6 - state.disciplina + Math.max(0, state.ego - state.equipo) * 0.5) / 2.4))
+        );
+        [...ui.pulse.querySelectorAll('i')].forEach((bar, idx) => {
+          bar.classList.toggle('on', idx < pulseLevel);
+        });
+      };
+
+      const applyVisual = (round, choice) => {
+        resetClasses();
+        ui.stageWrap.classList.add(`bond-${choice.visual.bond}`);
+        ui.stageWrap.classList.add(`aura-${choice.visual.aura}`);
+        if (choice.visual.distort) ui.stageWrap.classList.add('vibe-distort');
+        if (choice.visual.shake) {
+          ui.stageWrap.classList.add('vibe-shake');
+          window.setTimeout(() => ui.stageWrap.classList.remove('vibe-shake'), 640);
+        }
+        ui.crowd.style.setProperty('--crowd-alpha', String(choice.visual.crowd));
+        ui.stageInner.style.setProperty('--tempo-speed', String(choice.visual.tempo));
+        paintLayout(buildLayoutByBond(round.layout, choice.visual.bond));
+      };
+
+      const lockDecisions = (selectedButton) => {
+        [...ui.decisions.querySelectorAll('button')].forEach((btn) => {
+          btn.disabled = true;
+          if (btn === selectedButton) btn.classList.add('selected');
+        });
+      };
+
+      const applyState = (effect) => {
+        Object.entries(effect).forEach(([key, delta]) => {
+          state[key] += delta;
+        });
+      };
+
+      const renderRound = () => {
+        const round = rounds[roundIndex];
+        selectedChoice = null;
+        ui.minute.textContent = `MIN ${round.minute}`;
+        ui.score.textContent = round.score;
+        ui.roundLabel.textContent = round.phase;
+        ui.context.textContent = round.context;
+        ui.event.textContent = round.event;
+        ui.consequence.classList.remove('visible');
+        ui.consequence.textContent = '';
+        ui.nextBtn.disabled = true;
+        ui.nextBtn.textContent = roundIndex === rounds.length - 1 ? 'Ver Diagnostico Final' : 'Continuar Partido';
+
+        resetClasses();
+        ui.stageWrap.classList.add('aura-focus');
+        ui.crowd.style.setProperty('--crowd-alpha', String(0.12 + round.intensity * 0.03));
+        ui.stageInner.style.setProperty('--tempo-speed', String(0.95 + round.intensity * 0.08));
+        paintLayout(round.layout);
+
+        ui.decisions.innerHTML = '';
+        round.choices.forEach((choice) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = choice.text;
+          btn.addEventListener('click', () => {
+            if (selectedChoice) return;
+            selectedChoice = choice;
+            applyState(choice.effect);
+            history.push({ minute: round.minute, memory: choice.memory });
+            applyVisual(round, choice);
+            lockDecisions(btn);
+            ui.consequence.textContent = choice.consequence;
+            ui.consequence.classList.add('visible');
+            ui.nextBtn.disabled = false;
+            renderProgress();
+            renderPulse();
+          });
+          ui.decisions.appendChild(btn);
+        });
+
+        renderProgress();
+        renderPulse();
+      };
+
+      const buildDiagnosis = () => {
+        const teamAxis = state.equipo + state.liderazgo;
+        const selfAxis = state.ego;
+        const stressGap = state.presion - state.disciplina;
+
+        let title = '';
+        let body = '';
+        if (selfAxis - teamAxis >= 5) {
+          title = 'Brillas cuando el foco te pertenece, pero dejas grietas cuando el partido exige tribu.';
+          body = 'Tu impulso competitivo es real y puede decidir partidos. El problema aparece cuando confundes impacto con control: si no eres protagonista, tu influencia cae y el equipo lo sufre.';
+        } else if (teamAxis - selfAxis >= 6) {
+          title = 'Sostienes al vestuario cuando todo tiembla, pero a veces te escondes del momento de decidir.';
+          body = 'Tu lectura colectiva es alta y eso no se ensena facil. El siguiente salto es asumir cuota de riesgo personal sin pedir permiso al entorno.';
+        } else {
+          title = 'No juegas desde un solo personaje: alternas entre construir y demostrar.';
+          body = 'Tienes herramientas para liderar y tambien para imponerte. Tu techo depende de definir cuando servir al bloque y cuando romper por cuenta propia sin romper a los demas.';
+        }
+
+        let mirror = '';
+        if (stressGap >= 4) {
+          mirror = 'Cuando sube la presion, tu toma de decisiones se estrecha y reaccionas mas al ruido que al contexto.';
+        } else if (stressGap <= -2) {
+          mirror = 'Bajo ruido alto mantuviste criterio. No te comio la escena, la ordenaste.';
+        } else {
+          mirror = 'La presion te roza, pero no te domina. Tu reto es sostener ese control en partidos seguidos.';
+        }
+
+        const firstBeat = history[0] ? history[0].memory : 'arrancaste sin huella clara';
+        const lastBeat = history[history.length - 1] ? history[history.length - 1].memory : 'cerraste sin declararte';
+        const memoryLine = `Tu rastro fue concreto: ${firstBeat} (min ${history[0]?.minute || '--'}) y ${lastBeat} (min ${history[history.length - 1]?.minute || '--'}).`;
+
+        return { title, body, mirror, memoryLine };
+      };
+
+      const showResult = () => {
+        const report = buildDiagnosis();
+        ui.resultTitle.textContent = report.title;
+        ui.resultBody.textContent = report.body;
+        ui.resultLine.textContent = report.mirror;
+        ui.resultMemory.textContent = report.memoryLine;
+        showScreen('result');
+      };
+
+      ui.nextBtn.addEventListener('click', () => {
+        if (!selectedChoice) return;
+        if (roundIndex >= rounds.length - 1) {
+          showResult();
+          return;
+        }
+        roundIndex += 1;
+        renderRound();
+      });
+
+      root.querySelector('#carreraStartBtn').addEventListener('click', () => showScreen('tunnel'));
+      root.querySelector('#carreraBackBtn').addEventListener('click', () => showScreen('intro'));
+      root.querySelector('#carreraEnterBtn').addEventListener('click', () => {
+        renderRound();
+        showScreen('match');
+      });
+
+      const hardReset = () => {
+        resetState();
+        showScreen('intro');
+      };
+
+      root.querySelector('#carreraResetMidBtn').addEventListener('click', hardReset);
+      root.querySelector('#carreraPlayAgainBtn').addEventListener('click', () => {
+        resetState();
+        renderRound();
+        showScreen('match');
+      });
+
+      resetState();
+      showScreen('intro');
+    })();
+  </script>
+</section>
+
+<!-- ESPEJO DEL JUEGO -->
+<section id="espejo">
+  <div class="section-inner">
+    <div class="espejo-header">
+      <div class="section-tag reveal" style="justify-content:center">Entrenamiento Interactivo</div>
+      <h2 class="espejo-title reveal">EL <span>ESPEJO</span> DEL JUEGO</h2>
+      <p class="espejo-subtitle reveal">Toma decisiones. Descubre quién eres cuando el tiempo apremia.</p>
+    </div>
+    <div class="espejo-container reveal">
+      <div class="scene-wrapper">
+        <div class="scene-stage" id="sceneStage">
+          <div class="scene-info"><strong id="scenePhaseLabel">RONDO 4v2</strong> · <span id="sceneContextLabel">Posesión</span></div>
+          <div class="scene-phase" id="scenePhaseBadge">Tu turno</div>
+        </div>
+        <p class="decision-prompt" id="decisionPrompt">Cargando escena...</p>
+        <div class="decisions" id="decisionsGrid"></div>
+        <div class="feedback-box" id="feedbackBox">
+          <div class="feedback-icon" id="feedbackIcon"></div>
+          <div class="feedback-text" id="feedbackText"></div>
+        </div>
+        <div class="progress-track" id="progressTrack"></div>
+        <div class="espejo-controls">
+          <button class="btn-small" id="nextBtn" onclick="nextScenario()" style="display:none">
+            Siguiente situación →
+          </button>
+          <button class="btn-small" onclick="resetEspejo()">↺ Reiniciar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDADES -->
+<section id="edades">
+  <div class="section-inner">
+    <div class="edades-header">
+      <div class="section-tag reveal" style="justify-content:center">Categorías de Formación</div>
+      <h2 class="edades-title reveal">CADA EDAD,<br>UN LENGUAJE</h2>
+      <p class="edades-subtitle reveal">Programas diseñados para cada etapa del desarrollo humano y deportivo.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="age-card reveal">
+        <span class="card-icon">🌱</span>
+        <div class="card-range">4–7</div>
+        <div class="card-label">Semilleros</div>
+        <div class="card-title">El Juego como Mundo</div>
+        <p class="card-desc">A esta edad, el fútbol es exploración y alegría. Construimos amor por el juego antes que técnica.</p>
+        <div class="card-expand">
+          <ul>
+            <li>Desarrollo motor y coordinación básica</li>
+            <li>Juego libre con estructura</li>
+            <li>Primeros conceptos de equipo</li>
+            <li>Sesiones de 45–60 min de alta energía</li>
+            <li>Énfasis en participación y disfrute</li>
+          </ul>
+          <div class="card-spots">
+            <div class="spots-indicator">
+              <span></span><span></span><span class="empty"></span><span class="empty"></span>
+            </div>
+            Cupos disponibles
+          </div>
+        </div>
+      </div>
+      <div class="age-card reveal" style="transition-delay:0.15s">
+        <span class="card-icon">⚡</span>
+        <div class="card-range">8–12</div>
+        <div class="card-label">Iniciación</div>
+        <div class="card-title">El Fútbol como Lenguaje</div>
+        <p class="card-desc">La edad dorada del aprendizaje técnico. Aquí se instalan los cimientos que duran toda la vida.</p>
+        <div class="card-expand">
+          <ul>
+            <li>Técnica individual: control, conducción, pase</li>
+            <li>Tácticas básicas de posición y movimiento</li>
+            <li>Resolución de problemas en el juego</li>
+            <li>Valores: respeto, esfuerzo, trabajo en equipo</li>
+            <li>Competencias internas y amistosos</li>
+          </ul>
+          <div class="card-spots">
+            <div class="spots-indicator">
+              <span></span><span></span><span></span><span class="empty"></span>
+            </div>
+            Cupos limitados
+          </div>
+        </div>
+      </div>
+      <div class="age-card reveal" style="transition-delay:0.3s">
+        <span class="card-icon">🔥</span>
+        <div class="card-range">13–17</div>
+        <div class="card-label">Alto Rendimiento</div>
+        <div class="card-title">El Jugador como Líder</div>
+        <p class="card-desc">Formación integral. Técnica avanzada, mentalidad competitiva y liderazgo personal.</p>
+        <div class="card-expand">
+          <ul>
+            <li>Tecnificación avanzada y análisis de video</li>
+            <li>Táctica colectiva y sistemas de juego</li>
+            <li>Psicología deportiva y mentalidad</li>
+            <li>Preparación física periodizada</li>
+            <li>Ligas regionales y proyección</li>
+          </ul>
+          <div class="card-spots">
+            <div class="spots-indicator">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            Inscripciones abiertas
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="edades-signup reveal">
+      <div class="signup-grid">
+        <div class="signup-story">
+          <div class="signup-kicker">Convocatoria 2050</div>
+          <h3 class="signup-title">TU CAMINO<br><span>EMPIEZA AQUÍ</span></h3>
+          <p class="signup-copy">Reserva una clase de evaluación y recibe una recomendación personalizada según edad, nivel y objetivos. Queremos conocerte antes de asignarte categoría.</p>
+          <div class="signup-metrics">
+            <div>
+              <strong>24h</strong>
+              <span>respuesta máxima</span>
+            </div>
+            <div>
+              <strong>1</strong>
+              <span>sesión diagnóstica</span>
+            </div>
+            <div>
+              <strong>10</strong>
+              <span>cupos semanales</span>
+            </div>
+            <div>
+              <strong>3</strong>
+              <span>niveles de ingreso</span>
+            </div>
+          </div>
+        </div>
+        <div class="signup-form-panel">
+          <h4 class="signup-form-title">Formulario de inscripción</h4>
+          <p class="signup-form-sub">Completa tus datos y te contactamos para confirmar horario de prueba.</p>
+          <form class="signup-form" id="inscripcionForm" novalidate>
+            <label class="form-field">
+              <span>Jugador/a</span>
+              <input type="text" name="jugador" placeholder="Nombre completo" required>
+            </label>
+            <label class="form-field">
+              <span>Edad</span>
+              <input type="number" name="edad" min="4" max="17" placeholder="4 - 17" required>
+            </label>
+            <label class="form-field">
+              <span>Padre / Madre / Tutor</span>
+              <input type="text" name="tutor" placeholder="Nombre del acudiente" required>
+            </label>
+            <label class="form-field">
+              <span>WhatsApp</span>
+              <input type="tel" name="whatsapp" placeholder="+57 300 000 0000" required>
+            </label>
+            <label class="form-field">
+              <span>Categoría de interés</span>
+              <select name="categoria" required>
+                <option value="" selected disabled>Selecciona una categoría</option>
+                <option value="Semilleros 4-7">Semilleros (4-7)</option>
+                <option value="Iniciación 8-12">Iniciación (8-12)</option>
+                <option value="Alto Rendimiento 13-17">Alto Rendimiento (13-17)</option>
+              </select>
+            </label>
+            <label class="form-field">
+              <span>Horario preferido</span>
+              <select name="horario" required>
+                <option value="" selected disabled>Elige un horario</option>
+                <option value="Mañana">Mañana</option>
+                <option value="Tarde">Tarde</option>
+                <option value="Sábado">Sábado</option>
+              </select>
+            </label>
+            <label class="form-field full">
+              <span>Mensaje (opcional)</span>
+              <textarea name="mensaje" placeholder="Cuéntanos objetivos deportivos o experiencia previa"></textarea>
+            </label>
+            <button class="signup-submit" type="submit">Enviar inscripción</button>
+            <p class="signup-status" id="inscripcionStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ZONA DEL JUGADOR -->
+<section id="zona">
+  <div class="section-inner">
+    <div class="zona-header">
+      <div class="section-tag reveal" style="justify-content:center">Reflexión</div>
+      <h2 class="zona-title reveal">TU ZONA</h2>
+      <p class="zona-subtitle reveal">Tres preguntas que todo gran jugador debería hacerse.</p>
+    </div>
+    <div class="preguntas-container">
+      <div class="pregunta-card reveal" id="p1">
+        <div class="pregunta-header" onclick="togglePregunta('p1')">
+          <div class="pregunta-num">01</div>
+          <div class="pregunta-text">¿Por qué juegas al fútbol?</div>
+          <div class="pregunta-toggle">+</div>
+        </div>
+        <div class="pregunta-body">
+          <div class="pregunta-inner">
+            <ul class="options-list">
+              <li class="option-item" onclick="selectOption(this,'p1','a')">
+                <div class="option-indicator"></div>
+                <span>Porque me gusta y me hace feliz</span>
+              </li>
+              <li class="option-item" onclick="selectOption(this,'p1','b')">
+                <div class="option-indicator"></div>
+                <span>Para ser profesional y ganar dinero</span>
+              </li>
+              <li class="option-item" onclick="selectOption(this,'p1','c')">
+                <div class="option-indicator"></div>
+                <span>Para aprender a trabajar en equipo y crecer</span>
+              </li>
+              <li class="option-item" onclick="selectOption(this,'p1','d')">
+                <div class="option-indicator"></div>
+                <span>Todavía no lo sé bien</span>
+              </li>
+            </ul>
+            <div class="reflexion-box" id="r1"></div>
+          </div>
+        </div>
+      </div>
+      <div class="pregunta-card reveal" style="transition-delay:0.1s" id="p2">
+        <div class="pregunta-header" onclick="togglePregunta('p2')">
+          <div class="pregunta-num">02</div>
+          <div class="pregunta-text">¿Qué haces cuando tu equipo va perdiendo?</div>
+          <div class="pregunta-toggle">+</div>
+        </div>
+        <div class="pregunta-body">
+          <div class="pregunta-inner">
+            <ul class="options-list">
+              <li class="option-item" onclick="selectOption(this,'p2','a')">
+                <div class="option-indicator"></div>
+                <span>Me frustro y empiezo a rendir menos</span>
+              </li>
+              <li class="option-item" onclick="selectOption(this,'p2','b')">
+                <div class="option-indicator"></div>
+                <span>Intento animar a mis compañeros y seguir intentando</span>
+              </li>
+              <li class="option-item" onclick="selectOption(this,'p2','c')">
+                <div class="option-indicator"></div>
+                <span>Me enfoco más y busco soluciones</span>
+              </li>
+              <li class="option-item" onclick="selectOption(this,'p2','d')">
+                <div class="option-indicator"></div>
+                <span>Depende del día y cómo me sienta</span>
+              </li>
+            </ul>
+            <div class="reflexion-box" id="r2"></div>
+          </div>
+        </div>
+      </div>
+      <div class="pregunta-card reveal" style="transition-delay:0.2s" id="p3">
+        <div class="pregunta-header" onclick="togglePregunta('p3')">
+          <div class="pregunta-num">03</div>
+          <div class="pregunta-text">¿Cuál es la parte más difícil de ser un buen compañero?</div>
+          <div class="pregunta-toggle">+</div>
+        </div>
+        <div class="pregunta-body">
+          <div class="pregunta-inner">
+            <ul class="options-list">
+              <li class="option-item" onclick="selectOption(this,'p3','a')">
+                <div class="option-indicator"></div>
+                <span>Dar la pelota cuando estoy en buena posición</span>
+              </li>
+              <li class="option-item" onclick="selectOption(this,'p3','b')">
+                <div class="option-indicator"></div>
+                <span>Celebrar cuando otro marca y yo no</span>
+              </li>
+              <li class="option-item" onclick="selectOption(this,'p3','c')">
+                <div class="option-indicator"></div>
+                <span>Hablar cuando algo no funciona bien en el equipo</span>
+              </li>
+              <li class="option-item" onclick="selectOption(this,'p3','d')">
+                <div class="option-indicator"></div>
+                <span>Defender igual de fuerte que ataco</span>
+              </li>
+            </ul>
+            <div class="reflexion-box" id="r3"></div>
+          </div>
+        </div>
+      </div>
+      <div class="zona-final reveal">
+        <p class="zona-final-text">"El primer partido que ganas no es el del domingo — es el que libras contigo mismo cada día de entrenamiento."</p>
+        <button class="btn-primary" onclick="document.getElementById('espejo').scrollIntoView({behavior:'smooth'})">
+          Volver al Entrenamiento
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <h3>LEGADO <span>2050</span></h3>
+      <p>Una academia de fútbol donde el campo es el aula más honesta. Formamos personas completas a través del deporte.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Academia</h4>
+      <ul>
+        <li><a href="#filosofia">Filosofía</a></li>
+        <li><a href="#edades">Categorías</a></li>
+        <li><a href="#espejo">Metodología</a></li>
+        <li><a href="#zona">Comunidad</a></li>
+      </ul>
+    </div>
+    <div class="footer-col footer-col--contact">
+      <h4>Contacto</h4>
+      <ul class="founders-list">
+        <li class="founder-item">
+          <span class="founder-name">Juan Manuel Echeverri Ospina</span>
+          <a class="founder-phone" href="tel:+573022197437">+57 302 2197437</a>
+        </li>
+        <li class="founder-item">
+          <span class="founder-name">Juan Manuel Gaviria Hernández</span>
+          <a class="founder-phone" href="tel:+573052603728">+57 3052603728</a>
+        </li>
+      </ul>
+      <p class="founders-credential">Licenciados en educación física</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2050 Academia Legado. Formando legados, <span>un partido a la vez.</span></p>
+    <!-- <div class="social-links">
+      <a href="#" class="social-link">ig</a>
+      <a href="#" class="social-link">yt</a>
+      <a href="#" class="social-link">tw</a>
+    </div> -->
+  </div>
+</footer>
+
+<script>
+// CURSOR
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+function animateCursor() {
+  rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+  cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+  ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+// NAV SCROLL
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 80);
+});
+
+// MOBILE MENU
+function toggleMenu() {
+  const menu = document.getElementById('mobileMenu');
+  const ham = document.getElementById('hamburger');
+  menu.classList.toggle('open');
+  ham.classList.toggle('open');
+}
+function closeMobileMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+}
+
+// SCROLL REVEAL
+const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+revealEls.forEach(el => revealObserver.observe(el));
+
+// ========================
+// ESPEJO DEL JUEGO
+// ========================
+const scenarios = [
+  {
+    phase: "RONDO 4v2",
+    context: "Posesión",
+    badge: "Tu turno",
+    prompt: "Tienes la pelota. Tu compañero está libre en el lado contrario, pero entre tú y él hay dos rivales. Tu otro compañero cercano pide la pelota, pero está marcado.",
+    positions: {
+      players: [
+        { x: 18, y: 45, cls: 'team-a you', label: 'TÚ' },
+        { x: 35, y: 25, cls: 'team-a', label: 'A2' },
+        { x: 70, y: 60, cls: 'team-a', label: 'A3' },
+        { x: 82, y: 30, cls: 'team-a', label: 'A4' },
+        { x: 45, y: 40, cls: 'team-b', label: 'R1' },
+        { x: 58, y: 20, cls: 'team-b', label: 'R2' }
+      ],
+      ball: { x: 22, y: 46 }
+    },
+    decisions: [
+      { text: "Dar la pelota al compañero cercano aunque esté marcado", value: 'a' },
+      { text: "Intentar el pase largo al compañero libre en el otro lado", value: 'b' },
+      { text: "Guardar la pelota y esperar a que se abra espacio", value: 'c' },
+      { text: "Intentar salir conduciendo por el espacio libre", value: 'd' }
+    ],
+    feedback: {
+      a: { icon: '⚠️', text: '<strong>Decisión valiente, pero arriesgada.</strong> Dar la pelota a un compañero marcado puede generar una pérdida. A veces la lealtad al compañero nos hace ignorar el riesgo. El gran jugador evalúa primero.' },
+      b: { icon: '✨', text: '<strong>¡Excelente visión!</strong> Ver el pase largo requiere calma y confianza. No todos miran más allá de lo inmediato. Esa pausa antes de decidir es lo que separa a un buen pasador de uno excepcional.' },
+      c: { icon: '🧠', text: '<strong>Inteligencia táctica.</strong> Mantener la pelota cuando no hay buena opción es una habilidad que muy pocos desarrollan. La paciencia en el fútbol es una forma de valentía.' },
+      d: { icon: '💪', text: '<strong>Iniciativa personal.</strong> Conducir cuando hay espacio puede crear oportunidades nuevas. Pero asegúrate de que el espacio sea real — el campo te engaña si solo miras adelante.' }
+    },
+    afterPositions: {
+      ball: { x: 82, y: 30 }
+    }
+  },
+  {
+    phase: "PARTIDO 7v7",
+    context: "Ataque",
+    badge: "Momento clave",
+    prompt: "Van 1-1 en el minuto final. Tu equipo tiene un saque de esquina. Eres el mejor rematador pero tu compañero también quiere ir. Solo hay espacio para uno.",
+    positions: {
+      players: [
+        { x: 55, y: 15, cls: 'team-a you', label: 'TÚ' },
+        { x: 60, y: 25, cls: 'team-a', label: 'A2' },
+        { x: 50, y: 30, cls: 'team-a', label: 'A3' },
+        { x: 40, y: 20, cls: 'team-a', label: 'A4' },
+        { x: 57, y: 18, cls: 'team-b', label: 'R1' },
+        { x: 62, y: 28, cls: 'team-b', label: 'R2' },
+        { x: 45, y: 25, cls: 'team-b', label: 'R3' }
+      ],
+      ball: { x: 5, y: 50 }
+    },
+    decisions: [
+      { text: "Ir tú al primer palo — eres el mejor rematador", value: 'a' },
+      { text: "Ceder el espacio a tu compañero y buscar el segundo palo", value: 'b' },
+      { text: "Hablar con tu compañero rápido para coordinar", value: 'c' },
+      { text: "Quedarme fuera del área como opción de segunda jugada", value: 'd' }
+    ],
+    feedback: {
+      a: { icon: '⚡', text: '<strong>Confianza en tus capacidades.</strong> Saber que puedes marcar es valioso. Pero pregúntate: ¿lo estás haciendo por el equipo o por ti? La línea es fina y el equipo la nota.' },
+      b: { icon: '🌟', text: '<strong>Generosidad táctica.</strong> Ceder el primer palo no es debilidad — es inteligencia colectiva. El segundo palo suele ser más libre. Y tu compañero recordará ese gesto.' },
+      c: { icon: '🏆', text: '<strong>¡Liderazgo real!</strong> Comunicar en un momento de presión es la cualidad más difícil de desarrollar. Los mejores equipos se hablan incluso cuando no hay tiempo.' },
+      d: { icon: '🎯', text: '<strong>Visión de equipo.</strong> Quedarte fuera parece pequeño, pero puede ser el gol. El equipo no son 11 solos — son 11 pensando juntos.' }
+    },
+    afterPositions: {
+      ball: { x: 58, y: 20 }
+    }
+  },
+  {
+    phase: "ENTRENAMIENTO",
+    context: "Carácter",
+    badge: "Decisión de carácter",
+    prompt: "Después del entrenamiento, notas que tu compañero lleva dos sesiones triste y desconcentrado. El entrenador no parece haberlo notado.",
+    positions: {
+      players: [
+        { x: 25, y: 50, cls: 'team-a you', label: 'TÚ' },
+        { x: 55, y: 50, cls: 'team-a', label: 'ÉL' },
+        { x: 40, y: 30, cls: 'team-a', label: 'A3' },
+        { x: 70, y: 35, cls: 'team-a', label: 'A4' },
+        { x: 40, y: 65, cls: 'team-a', label: 'A5' }
+      ],
+      ball: { x: 25, y: 50 }
+    },
+    decisions: [
+      { text: "No es mi problema — si el entrenador no lo ve, no me meto", value: 'a' },
+      { text: "Hablarle directamente después del entreno, con honestidad", value: 'b' },
+      { text: "Decirle al entrenador para que lo ayude", value: 'c' },
+      { text: "Intentar animarlo durante la sesión sin decir nada explícito", value: 'd' }
+    ],
+    feedback: {
+      a: { icon: '🤔', text: '<strong>La distancia también tiene un costo.</strong> Decidir no involucrarse es también una decisión. En Legado 2050 creemos que el equipo se construye también fuera de la cancha.' },
+      b: { icon: '💬', text: '<strong>Valentía real.</strong> Hablarle de frente a alguien sobre algo personal es una de las cosas más difíciles. Y una de las más valiosas. Eso es liderazgo genuino.' },
+      c: { icon: '🤝', text: '<strong>Buena decisión.</strong> Involucrar al entrenador puede ser la mejor ayuda. No tienes que cargarlo solo. Saber cuándo pedir ayuda es madurez, no debilidad.' },
+      d: { icon: '❤️', text: '<strong>La presencia también cura.</strong> A veces no se necesitan palabras grandes — solo saber que alguien está ahí. Eso también es ser buen compañero.' }
+    },
+    afterPositions: {
+      ball: { x: 40, y: 50 }
+    }
+  },
+  {
+    phase: "BLOQUE DEFENSIVO 5v4",
+    context: "Defensa",
+    badge: "Defensa",
+    prompt: "El rival progresa por dentro y tu lateral salió a presionar. Eres el central más cercano y debes decidir en un segundo para proteger el área.",
+    positions: {
+      players: [
+        { x: 56, y: 58, cls: 'team-a you', label: 'TÚ' },
+        { x: 66, y: 68, cls: 'team-a', label: 'D2' },
+        { x: 42, y: 64, cls: 'team-a', label: 'D3' },
+        { x: 74, y: 46, cls: 'team-a', label: 'M1' },
+        { x: 52, y: 44, cls: 'team-b', label: 'R1' },
+        { x: 66, y: 40, cls: 'team-b', label: 'R2' },
+        { x: 78, y: 54, cls: 'team-b', label: 'R3' },
+        { x: 34, y: 50, cls: 'team-b', label: 'R4' }
+      ],
+      ball: { x: 54, y: 46 }
+    },
+    decisions: [
+      { text: "Salir fuerte al poseedor para intentar robo inmediato", value: 'a' },
+      { text: "Temporizar, cerrar línea de pase interior y esperar ayuda", value: 'b' },
+      { text: "Hundirte al área para defender solo el centro", value: 'c' },
+      { text: "Ir con el desmarque del extremo y dejar al poseedor libre", value: 'd' }
+    ],
+    feedback: {
+      a: { icon: '⚔️', text: '<strong>Agresividad útil en el momento correcto.</strong> Si sales sin cobertura puedes romper la estructura. Defiende con intensidad, pero leyendo siempre el respaldo del equipo.' },
+      b: { icon: '🛡️', text: '<strong>Muy buena defensa colectiva.</strong> Temporizar y cerrar dentro reduce el peligro real. En defensa, ganar tiempo suele ser tan valioso como recuperar.' },
+      c: { icon: '⚠️', text: '<strong>Proteges el área, pero regalas iniciativa.</strong> Si todos retroceden sin orientar al rival, el ataque decide cómodo. Defender también es dirigir al oponente.' },
+      d: { icon: '❌', text: '<strong>Buena intención, mala prioridad.</strong> Seguir al desmarque lejano deja libre la zona de mayor riesgo. Primero se protege el centro, luego los costados.' }
+    },
+    afterPositions: {
+      ball: { x: 60, y: 44 }
+    }
+  },
+  {
+    phase: "TRANSICIÓN 3v2",
+    context: "Ataque",
+    badge: "Ataque rápido",
+    prompt: "Roban en medio campo y salen tres contra dos. Llevas la pelota con ventaja y un defensor duda entre cerrarte o tapar al compañero que rompe al espacio.",
+    positions: {
+      players: [
+        { x: 38, y: 58, cls: 'team-a you', label: 'TÚ' },
+        { x: 58, y: 40, cls: 'team-a', label: 'A2' },
+        { x: 72, y: 62, cls: 'team-a', label: 'A3' },
+        { x: 56, y: 54, cls: 'team-b', label: 'D1' },
+        { x: 70, y: 48, cls: 'team-b', label: 'D2' },
+        { x: 86, y: 50, cls: 'team-b', label: 'GK' }
+      ],
+      ball: { x: 40, y: 58 }
+    },
+    decisions: [
+      { text: "Conducir hasta fijar y filtrar pase al compañero libre", value: 'a' },
+      { text: "Pase temprano al primer apoyo sin atraer defensores", value: 'b' },
+      { text: "Finalizar de media distancia de inmediato", value: 'c' },
+      { text: "Frenar la transición para asegurar posesión", value: 'd' }
+    ],
+    feedback: {
+      a: { icon: '🔥', text: '<strong>Excelente lectura de ventaja.</strong> Fijar antes de soltar la pelota maximiza la superioridad numérica. Ataque rápido no es correr por correr: es decidir con timing.' },
+      b: { icon: '👍', text: '<strong>Decisión segura, pero menos dañina.</strong> El pase temprano conserva la jugada, aunque puede permitir que la defensa se reordene. Busca atraer antes de descargar.' },
+      c: { icon: '🎯', text: '<strong>Valiente, pero de baja probabilidad.</strong> Si hay superioridad clara, normalmente el mejor tiro es el que nace tras un pase extra.' },
+      d: { icon: '🧠', text: '<strong>Controlas el riesgo.</strong> A veces pausar es correcto, pero en 3v2 tienes una ventana corta de oro. Evalúa si puedes acelerar sin perder control.' }
+    },
+    afterPositions: {
+      ball: { x: 74, y: 61 }
+    }
+  },
+  {
+    phase: "SALIDA BAJO PRESIÓN",
+    context: "Posesión",
+    badge: "Posesión",
+    prompt: "Tu equipo inicia desde atrás. El rival presiona alto y te llega el balón perfilado hacia tu pierna menos hábil. Debes mantener la posesión sin perder profundidad.",
+    positions: {
+      players: [
+        { x: 24, y: 62, cls: 'team-a you', label: 'TÚ' },
+        { x: 18, y: 40, cls: 'team-a', label: 'GK' },
+        { x: 36, y: 42, cls: 'team-a', label: 'D2' },
+        { x: 48, y: 60, cls: 'team-a', label: 'M1' },
+        { x: 62, y: 46, cls: 'team-a', label: 'M2' },
+        { x: 34, y: 60, cls: 'team-b', label: 'P1' },
+        { x: 46, y: 52, cls: 'team-b', label: 'P2' },
+        { x: 58, y: 66, cls: 'team-b', label: 'P3' }
+      ],
+      ball: { x: 24, y: 62 }
+    },
+    decisions: [
+      { text: "Jugar de primera al portero para reiniciar y atraer", value: 'a' },
+      { text: "Control orientado y pase vertical al medio libre", value: 'b' },
+      { text: "Conducción larga por banda para saltar presión", value: 'c' },
+      { text: "Pelotazo frontal para evitar riesgo de pérdida", value: 'd' }
+    ],
+    feedback: {
+      a: { icon: '♻️', text: '<strong>Muy buena gestión de la presión.</strong> Reiniciar con el portero puede abrir nuevos ángulos y desordenar al rival. Posesión también es manipular al oponente.' },
+      b: { icon: '✅', text: '<strong>Lectura top.</strong> Si orientas bien el control y encuentras al medio libre, rompes líneas con intención. Es una acción de posesión valiente y productiva.' },
+      c: { icon: '⚡', text: '<strong>Puede funcionar, pero exige precisión máxima.</strong> Si la conducción queda larga, la pérdida ocurre en zona peligrosa. Evalúa tu perfil y distancia de presión.' },
+      d: { icon: '🚫', text: '<strong>Evitas el riesgo corto, pero regalas la pelota.</strong> En salida, despejar sin objetivo suele devolver la iniciativa al rival. Prioriza soluciones con receptor claro.' }
+    },
+    afterPositions: {
+      ball: { x: 48, y: 60 }
+    }
+  },
+  {
+    phase: "REPLIEGUE 4+GK",
+    context: "Defensa",
+    badge: "Transición defensiva",
+    prompt: "Pierden la pelota en campo rival y el oponente lanza una contra por dentro. Eres mediocentro y debes decidir cómo cortar el avance sin romper al bloque.",
+    positions: {
+      players: [
+        { x: 46, y: 52, cls: 'team-a you', label: 'TÚ' },
+        { x: 62, y: 62, cls: 'team-a', label: 'D1' },
+        { x: 76, y: 58, cls: 'team-a', label: 'D2' },
+        { x: 86, y: 50, cls: 'team-a', label: 'GK' },
+        { x: 54, y: 48, cls: 'team-b', label: 'R1' },
+        { x: 66, y: 40, cls: 'team-b', label: 'R2' },
+        { x: 72, y: 52, cls: 'team-b', label: 'R3' }
+      ],
+      ball: { x: 55, y: 48 }
+    },
+    decisions: [
+      { text: "Hacer falta táctica lejos del área para frenar la transición", value: 'a' },
+      { text: "Temporizar y orientar la jugada hacia banda", value: 'b' },
+      { text: "Ir al robo frontal dejando tu espalda libre", value: 'c' },
+      { text: "Retroceder sin presión hasta tu propia área", value: 'd' }
+    ],
+    feedback: {
+      a: { icon: '🟨', text: '<strong>Lectura pragmática.</strong> Cortar una contra con falta puede ser útil si el riesgo es alto. Debe ser una decisión excepcional, no un hábito.' },
+      b: { icon: '🧱', text: '<strong>Gran decisión defensiva.</strong> Temporizar y orientar a banda reduce líneas de pase peligrosas y permite que el equipo se recomponga.' },
+      c: { icon: '⚠️', text: '<strong>Muy agresivo para ese contexto.</strong> Si fallas el robo frontal, dejas autopista al rival. En transición, primero control, después robo.' },
+      d: { icon: '📉', text: '<strong>Te ordenas, pero cedes iniciativa.</strong> Replegar sin condicionar permite al rival elegir cómo atacar. Defender también es incomodar.' }
+    },
+    afterPositions: {
+      ball: { x: 64, y: 42 }
+    }
+  },
+  {
+    phase: "ATAQUE POSICIONAL 6v5",
+    context: "Ataque",
+    badge: "Último tercio",
+    prompt: "Tu equipo circula frente a un bloque bajo. Recibes entre líneas con dos toques posibles y debes decidir cómo romper sin precipitar la jugada.",
+    positions: {
+      players: [
+        { x: 52, y: 48, cls: 'team-a you', label: 'TÚ' },
+        { x: 36, y: 56, cls: 'team-a', label: 'A2' },
+        { x: 68, y: 38, cls: 'team-a', label: 'A3' },
+        { x: 78, y: 60, cls: 'team-a', label: 'A4' },
+        { x: 88, y: 50, cls: 'team-a', label: '9' },
+        { x: 58, y: 50, cls: 'team-b', label: 'D1' },
+        { x: 66, y: 58, cls: 'team-b', label: 'D2' },
+        { x: 72, y: 46, cls: 'team-b', label: 'D3' },
+        { x: 82, y: 52, cls: 'team-b', label: 'D4' },
+        { x: 90, y: 50, cls: 'team-b', label: 'GK' }
+      ],
+      ball: { x: 52, y: 48 }
+    },
+    decisions: [
+      { text: "Pared rápida con el punta para entrar al área", value: 'a' },
+      { text: "Cambiar de orientación al lado débil y atacar después", value: 'b' },
+      { text: "Tiro lejano inmediato con tráfico delante", value: 'c' },
+      { text: "Pausa y pase atrás para reiniciar la secuencia", value: 'd' }
+    ],
+    feedback: {
+      a: { icon: '🚀', text: '<strong>Acción vertical de alto impacto.</strong> Si el timing es bueno, la pared rompe líneas de golpe. Requiere coordinación y perfil corporal limpio.' },
+      b: { icon: '🌐', text: '<strong>Muy buena gestión del bloque bajo.</strong> Cambiar de lado desplaza defensas y abre carriles más limpios para el siguiente ataque.' },
+      c: { icon: '🎲', text: '<strong>Decisión de alta varianza.</strong> Puede sorprender, pero con mucha densidad defensiva suele ser una opción de baja probabilidad.' },
+      d: { icon: '🧠', text: '<strong>Control del ritmo.</strong> Reiniciar también es atacar: mueves al rival y preparas una ventaja mejor para la próxima acción.' }
+    },
+    afterPositions: {
+      ball: { x: 70, y: 38 }
+    }
+  },
+  {
+    phase: "POSESIÓN ORIENTADA 5v3",
+    context: "Posesión",
+    badge: "Ritmo de juego",
+    prompt: "En un ejercicio de conservación, el rival salta con presión en rombo. Tienes dos líneas de pase cortas y una ruptura larga a la espalda.",
+    positions: {
+      players: [
+        { x: 34, y: 46, cls: 'team-a you', label: 'TÚ' },
+        { x: 20, y: 58, cls: 'team-a', label: 'A2' },
+        { x: 46, y: 34, cls: 'team-a', label: 'A3' },
+        { x: 58, y: 52, cls: 'team-a', label: 'A4' },
+        { x: 78, y: 40, cls: 'team-a', label: 'A5' },
+        { x: 40, y: 44, cls: 'team-b', label: 'P1' },
+        { x: 52, y: 46, cls: 'team-b', label: 'P2' },
+        { x: 48, y: 58, cls: 'team-b', label: 'P3' }
+      ],
+      ball: { x: 34, y: 46 }
+    },
+    decisions: [
+      { text: "Jugar corto al apoyo y moverte para tercera opción", value: 'a' },
+      { text: "Pase tenso al hombre más cercano aunque esté tapado", value: 'b' },
+      { text: "Buscar la ruptura larga para saltar la presión", value: 'c' },
+      { text: "Conducir hacia el centro para atraer y soltar", value: 'd' }
+    ],
+    feedback: {
+      a: { icon: '🔁', text: '<strong>Excelente principio de posesión.</strong> Pasar y moverte activa la tercera línea y mantiene superioridad dinámica.' },
+      b: { icon: '⛔', text: '<strong>Riesgo innecesario.</strong> Forzar un pase tapado acelera pérdidas evitables. La posesión de calidad prioriza receptor limpio.' },
+      c: { icon: '🎯', text: '<strong>Buena alternativa si la ventaja es real.</strong> Saltar presión puede romper al rival, siempre que el pase tenga destinatario y contexto.' },
+      d: { icon: '🧲', text: '<strong>Conducción funcional.</strong> Atraer antes de pasar es una gran herramienta para desordenar la presión rival.' }
+    },
+    afterPositions: {
+      ball: { x: 58, y: 52 }
+    }
+  },
+  {
+    phase: "PRESIÓN ALTA 4v4",
+    context: "Defensa",
+    badge: "Recuperación",
+    prompt: "Tu equipo decide presionar arriba tras saque de meta rival. Eres el delantero que inicia la presión y debes elegir cómo activar al bloque.",
+    positions: {
+      players: [
+        { x: 64, y: 42, cls: 'team-a you', label: 'TÚ' },
+        { x: 72, y: 56, cls: 'team-a', label: 'A2' },
+        { x: 54, y: 58, cls: 'team-a', label: 'A3' },
+        { x: 44, y: 44, cls: 'team-a', label: 'A4' },
+        { x: 78, y: 46, cls: 'team-b', label: 'CB1' },
+        { x: 86, y: 58, cls: 'team-b', label: 'CB2' },
+        { x: 90, y: 50, cls: 'team-b', label: 'GK' },
+        { x: 70, y: 68, cls: 'team-b', label: 'M1' }
+      ],
+      ball: { x: 89, y: 50 }
+    },
+    decisions: [
+      { text: "Correr directo al portero sin cerrar líneas de pase", value: 'a' },
+      { text: "Orientar la presión hacia un central y tapar pase interior", value: 'b' },
+      { text: "Esperar en bloque medio para no desgastarte", value: 'c' },
+      { text: "Saltar solo tú y que el resto quede atrás", value: 'd' }
+    ],
+    feedback: {
+      a: { icon: '🏃', text: '<strong>Intensidad alta, eficacia baja.</strong> Si no orientas, el rival encuentra salida fácil. Presionar es correr con intención.' },
+      b: { icon: '🎯', text: '<strong>Excelente activación colectiva.</strong> Orientar y tapar dentro permite que el bloque robe donde quiere, no donde puede.' },
+      c: { icon: '⚖️', text: '<strong>Puede ser válido según contexto.</strong> Si el plan es bloque medio, está bien. Pero si el equipo decidió presionar alto, hay que sostenerlo juntos.' },
+      d: { icon: '❗', text: '<strong>Error típico de coordinación.</strong> Presionar en solitario rompe distancias y regala líneas limpias. La presión funciona cuando sincroniza todo el bloque.' }
+    },
+    afterPositions: {
+      ball: { x: 79, y: 47 }
+    }
+  }
+];
+
+let currentScenario = 0;
+let answered = false;
+
+function buildPlayers(data) {
+  const stage = document.getElementById('sceneStage');
+  stage.querySelectorAll('.player-dot, .ball').forEach(el => el.remove());
+  data.players.forEach(p => {
+    const el = document.createElement('div');
+    el.className = 'player-dot ' + p.cls;
+    el.textContent = p.label;
+    el.style.left = p.x + '%';
+    el.style.top = p.y + '%';
+    el.style.transform = 'translate(-50%,-50%)';
+    stage.appendChild(el);
+  });
+  const ball = document.createElement('div');
+  ball.className = 'ball';
+  ball.id = 'ballEl';
+  ball.style.left = data.ball.x + '%';
+  ball.style.top = data.ball.y + '%';
+  ball.style.transform = 'translate(-50%,-50%)';
+  stage.appendChild(ball);
+}
+
+function buildDecisions(decList) {
+  const grid = document.getElementById('decisionsGrid');
+  grid.innerHTML = '';
+  decList.forEach(d => {
+    const btn = document.createElement('button');
+    btn.className = 'decision-btn';
+    btn.textContent = d.text;
+    btn.onclick = () => handleDecision(d.value);
+    grid.appendChild(btn);
+  });
+}
+
+function buildProgress() {
+  const track = document.getElementById('progressTrack');
+  track.innerHTML = '';
+  scenarios.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'prog-dot' + (i === currentScenario ? ' active' : (i < currentScenario ? ' done' : ''));
+    track.appendChild(dot);
+  });
+}
+
+function loadScenario(idx) {
+  const s = scenarios[idx];
+  answered = false;
+  document.getElementById('decisionPrompt').textContent = s.prompt;
+  document.getElementById('scenePhaseLabel').textContent = s.phase;
+  document.getElementById('sceneContextLabel').textContent = s.context || 'Posesión';
+  document.getElementById('scenePhaseBadge').textContent = s.badge;
+  buildPlayers(s.positions);
+  buildDecisions(s.decisions);
+  buildProgress();
+  const fb = document.getElementById('feedbackBox');
+  fb.classList.remove('visible');
+  document.getElementById('nextBtn').style.display = 'none';
+  document.querySelectorAll('.decision-btn').forEach(b => b.disabled = false);
+}
+
+function handleDecision(value) {
+  if (answered) return;
+  answered = true;
+  const s = scenarios[currentScenario];
+  const fb = s.feedback[value];
+  document.getElementById('feedbackIcon').textContent = fb.icon;
+  document.getElementById('feedbackText').innerHTML = fb.text;
+  const box = document.getElementById('feedbackBox');
+  setTimeout(() => box.classList.add('visible'), 100);
+  document.querySelectorAll('.decision-btn').forEach(b => b.disabled = true);
+  if (s.afterPositions && s.afterPositions.ball) {
+    const ball = document.getElementById('ballEl');
+    if (ball) {
+      ball.style.left = s.afterPositions.ball.x + '%';
+      ball.style.top = s.afterPositions.ball.y + '%';
+    }
+  }
+  if (currentScenario < scenarios.length - 1) {
+    document.getElementById('nextBtn').style.display = 'inline-block';
+  }
+  // Update progress dot
+  buildProgress();
+}
+
+function nextScenario() {
+  if (currentScenario < scenarios.length - 1) {
+    currentScenario++;
+    loadScenario(currentScenario);
+  }
+}
+
+function resetEspejo() {
+  currentScenario = 0;
+  loadScenario(0);
+}
+
+loadScenario(0);
+
+const inscripcionForm = document.getElementById('inscripcionForm');
+if (inscripcionForm) {
+  inscripcionForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const status = document.getElementById('inscripcionStatus');
+    if (!inscripcionForm.checkValidity()) {
+      inscripcionForm.reportValidity();
+      return;
+    }
+
+    const data = new FormData(inscripcionForm);
+    const jugador = (data.get('jugador') || '').toString().trim();
+    const categoria = (data.get('categoria') || 'la categoría seleccionada').toString();
+    const primerNombre = jugador.split(' ')[0] || 'jugador';
+
+    status.textContent = `Inscripción recibida, ${primerNombre}. Te escribiremos por WhatsApp para tu prueba en ${categoria}.`;
+    status.classList.add('visible');
+    inscripcionForm.reset();
+  });
+}
+
+// ========================
+// ZONA DEL JUGADOR
+// ========================
+const reflexiones = {
+  p1: {
+    a: 'Esa alegría es tu brújula. No la pierdas nunca, aunque el fútbol se vuelva serio. Los mejores jugadores siempre conservan al niño que juega.',
+    b: 'El sueño profesional es legítimo. Pero los que llegan son los que también disfrutan el camino, no solo el destino.',
+    c: 'Esa es una de las respuestas más maduras posibles. El fútbol como herramienta de vida: eso es exactamente lo que formamos en Legado 2050.',
+    d: 'No saber "por qué" es el mejor punto de partida. Aquí te ayudamos a descubrirlo. Lo importante es que sigues jugando mientras buscas.'
+  },
+  p2: {
+    a: 'La frustración es humana y honesta. Lo que importa es qué haces con ella. ¿La controlas o te controla? Eso es lo que entrenamos.',
+    b: 'Animar cuando va mal es más difícil que celebrar cuando va bien. Ese instinto de levantar a otros es una señal de liderazgo real.',
+    c: 'Enfocarse más cuando la presión aumenta: eso no se enseña fácilmente. Pero sí se entrena. Y tú ya tienes el instinto correcto.',
+    d: 'La honestidad de admitirlo dice mucho de ti. El fútbol emocional es real — y aprender a gestionar esas variaciones es parte de la formación.'
+  },
+  p3: {
+    a: 'Dar la pelota cuando estás en buena posición es una de las formas más visibles de confianza colectiva. Cuesta, pero cuando lo haces, el equipo te lo devuelve multiplicado.',
+    b: 'Celebrar el gol ajeno con genuina alegría es, quizás, el gesto más difícil del fútbol. Cuando lo logras, eres ya un líder dentro del grupo.',
+    c: 'Hablar lo que no funciona requiere valentía y respeto al mismo tiempo. Pocos saben hacerlo bien. Es una habilidad que va mucho más allá del fútbol.',
+    d: 'Defender tan fuerte como atacas es pura honestidad deportiva. El equipo que defiende junto, generalmente también celebra junto.'
+  }
+};
+
+function togglePregunta(id) {
+  const card = document.getElementById(id);
+  const isActive = card.classList.contains('active');
+  document.querySelectorAll('.pregunta-card').forEach(c => c.classList.remove('active'));
+  if (!isActive) card.classList.add('active');
+}
+
+function selectOption(el, preguntaId, value) {
+  const card = document.getElementById(preguntaId);
+  card.querySelectorAll('.option-item').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  const num = preguntaId.replace('p','');
+  const rBox = document.getElementById('r' + num);
+  rBox.textContent = reflexiones[preguntaId][value];
+  rBox.classList.remove('visible');
+  setTimeout(() => rBox.classList.add('visible'), 100);
+}
+</script>
+</body>
+</html>
